@@ -62,12 +62,12 @@ export default function HomePage() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-4 mb-16">
-            <a
-              href="/contact"
+            <Link
+              href="/join"
               className="flex items-center gap-2 px-8 py-4 rounded-full font-bold text-white bg-black transition-all hover:scale-105 hover:bg-gray-900 shadow-xl"
             >
               Join Free — No Cost <ArrowRight size={18} />
-            </a>
+            </Link>
             <Link
               href="/events"
               className="flex items-center gap-2 px-8 py-4 rounded-full font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"

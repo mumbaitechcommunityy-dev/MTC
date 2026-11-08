@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Calendar, MapPin, Clock, ArrowRight, User } from "lucide-react";
+import { MapPin, Clock } from "lucide-react";
 import Link from "next/link";
 
 // Metadata is not supported in "use client" components, but this is a tradeoff for interactivity.

@@ -1,17 +1,11 @@
 "use client";
 
-import { PARTNERS } from "@/lib/data";
-
 export default function CircularSponsors() {
-  const radius = 1400; // Even more massive full-screen width radius
-  // Use exactly the logos provided by the user, without duplicating them 45 times
-  const partners = PARTNERS;
-
   return (
     <section id="sponsors" className="py-24 px-6 bg-black text-white relative flex flex-col items-center overflow-hidden">
       <div className="max-w-7xl mx-auto text-center relative z-10 mb-16">
         <div className="text-xs font-bold uppercase tracking-widest mb-4 text-gray-500">
-          // PARTNERS & SPONSORS
+          PARTNERS &amp; SPONSORS
         </div>
         <h2 className="text-5xl md:text-6xl font-display mb-6">
           OUR SPONSORS
@@ -20,9 +14,7 @@ export default function CircularSponsors() {
           Collaborating with industry leaders to support innovation, leadership, and student-led initiatives.
         </p>
       </div>
-      
-      {/* Removed 3D Orbit Carousel Container as requested to keep space empty */}
-      
+
       {/* College Partners Subtext */}
       <div className="max-w-3xl mx-auto text-center mt-8 mb-16 relative z-10">
         <p className="text-gray-400 font-medium tracking-wide leading-relaxed">
@@ -47,12 +39,13 @@ export default function CircularSponsors() {
       </div>
 
       <div className="text-center mt-12">
-        <a href="mailto:sponsor@mumbaitechcommunity.in" className="inline-flex items-center gap-2 text-sm font-bold tracking-wider hover:text-gray-300 transition-colors uppercase">
+        <a
+          href="mailto:sponsor@mumbaitechcommunity.in"
+          className="inline-flex items-center gap-2 text-sm font-bold tracking-wider hover:text-gray-300 transition-colors uppercase"
+        >
           INTERESTED IN SPONSORING? GET IN TOUCH &rarr;
         </a>
       </div>
-
-
     </section>
   );
 }

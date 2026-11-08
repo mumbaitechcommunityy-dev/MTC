@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
@@ -11,7 +12,7 @@ const LINKS = [
   { href: "/events", label: "Events" },
   { href: "/opportunities", label: "Opportunities" },
   { href: "/#community", label: "Community" },
-  { href: "/#partners", label: "Partners" },
+  { href: "/#sponsors", label: "Sponsors" },
   { href: "/about", label: "About Us" },
 ];
 
@@ -38,16 +39,22 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 transition-transform hover:scale-105">
-          <img src="/official_logo.jpeg" alt="Mumbai Tech Community" className="w-10 h-10 rounded-full object-cover ring-2 ring-gray-200" />
-          <span className={`font-bold text-lg leading-none tracking-tight hidden sm:block transition-colors ${applyScrolledStyle ? 'text-black' : 'text-white'}`}>
-            Mumbai <span className={`font-medium transition-colors ${applyScrolledStyle ? 'text-gray-500' : 'text-white/80'}`}>Tech</span>
+          <Image
+            src="/official_logo.jpeg"
+            alt="Mumbai Tech Community"
+            width={40}
+            height={40}
+            className="w-10 h-10 rounded-full object-cover ring-2 ring-gray-200"
+            priority
+          />
+          <span className={`font-bold text-lg leading-none tracking-tight hidden sm:block transition-colors ${applyScrolledStyle ? "text-black" : "text-white"}`}>
+            Mumbai <span className={`font-medium transition-colors ${applyScrolledStyle ? "text-gray-500" : "text-white/80"}`}>Tech</span>
           </span>
         </Link>
 
         {/* Desktop Links */}
-        <div className={`hidden md:flex items-center p-1 rounded-full transition-colors ${applyScrolledStyle ? 'bg-gray-100/80' : 'bg-white/10 backdrop-blur-sm'}`}>
+        <div className={`hidden md:flex items-center p-1 rounded-full transition-colors ${applyScrolledStyle ? "bg-gray-100/80" : "bg-white/10 backdrop-blur-sm"}`}>
           {LINKS.map((l) => {
-            // Precise active matching (handles root and exact paths)
             const isActive = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
             return (
               <Link
@@ -56,11 +63,11 @@ export default function Navbar() {
                 className={`text-sm font-semibold px-4 py-1.5 rounded-full transition-all ${
                   isActive 
                     ? applyScrolledStyle 
-                      ? 'bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.08)]' 
-                      : 'bg-white/20 text-white shadow-sm'
+                      ? "bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.08)]" 
+                      : "bg-white/20 text-white shadow-sm"
                     : applyScrolledStyle
-                      ? 'text-gray-500 hover:text-black hover:bg-black/5'
-                      : 'text-white/80 hover:text-white hover:bg-white/10'
+                      ? "text-gray-500 hover:text-black hover:bg-black/5"
+                      : "text-white/80 hover:text-white hover:bg-white/10"
                 }`}
               >
                 {l.label}
@@ -87,8 +94,9 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className={`md:hidden p-2 transition-colors ${applyScrolledStyle ? 'text-gray-500 hover:text-black' : 'text-white/80 hover:text-white'}`}
+          className={`md:hidden p-2 transition-colors ${applyScrolledStyle ? "text-gray-500 hover:text-black" : "text-white/80 hover:text-white"}`}
           onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 // Inline SVG icons (lucide-react v3.x doesn't have social icons)
 function TwitterIcon({ size = 15 }: { size?: number }) {
@@ -36,12 +37,12 @@ const FOOTER_LINKS = {
   Community: [
     { label: "Events", href: "/events" },
     { label: "Opportunities", href: "/opportunities" },
-    { label: "Member Spotlights", href: "/#community" },
+    { label: "Discover", href: "/discover" },
   ],
   Company: [
     { label: "About MTC", href: "/about" },
     { label: "Join Us", href: "/join" },
-    { label: "Partners", href: "/#partners" },
+    { label: "Sponsors & Partners", href: "/#sponsors" },
     { label: "Blog", href: "/blog" },
   ],
   Legal: [
@@ -59,13 +60,19 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <img src="/official_logo.jpeg" alt="MTC Logo" className="w-8 h-8 rounded-full" />
+              <Image
+                src="/official_logo.jpeg"
+                alt="MTC Logo"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full object-cover"
+              />
               <span className="font-bold text-black text-lg">
                 Mumbai<span className="text-gray-500">Tech</span>
               </span>
             </div>
             <p className="text-sm mb-6 leading-relaxed text-gray-500">
-              Mumbai's #1 tech community. Connecting 10,000+ developers, founders, and designers — students to seniors.
+              Mumbai&apos;s #1 tech community. Connecting 10,000+ developers, founders, and designers — students to seniors.
             </p>
             <div className="flex gap-4">
               {[

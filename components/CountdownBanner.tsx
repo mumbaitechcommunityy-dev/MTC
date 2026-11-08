@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { getCountdown, formatDate } from "@/lib/utils";
 import { NEXT_EVENT } from "@/lib/data";
 import { Calendar, MapPin, Users, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 type Countdown = { days: number; hours: number; minutes: number; seconds: number };
 
@@ -11,15 +12,18 @@ export default function CountdownBanner() {
   const [time, setTime] = useState<Countdown | null>(null);
 
   useEffect(() => {
-    // Only run on client to avoid hydration mismatch
-    setTime(getCountdown(NEXT_EVENT.date));
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
+    const tick = () => {
       setTime(getCountdown(NEXT_EVENT.date));
-    }, 1000);
-    return () => clearInterval(timer);
+    };
+
+    // Schedule tick after initial mount to avoid synchronous cascading renders
+    const animId = requestAnimationFrame(tick);
+    const timer = setInterval(tick, 1000);
+
+    return () => {
+      cancelAnimationFrame(animId);
+      clearInterval(timer);
+    };
   }, []);
 
   return (
@@ -65,12 +69,12 @@ export default function CountdownBanner() {
             </div>
           ))}
 
-          <a
+          <Link
             href={`/events/${NEXT_EVENT.slug}`}
             className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-white ml-2 transition-all hover:scale-105 bg-black hover:bg-gray-900 shadow-lg"
           >
             RSVP <ArrowRight size={16} />
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -28,7 +28,7 @@ export default function OpportunitiesSection() {
               <span className="text-gray-400">JOBS & INTERNSHIPS</span>
             </h2>
             <p className="mt-3 text-sm max-w-xl text-gray-600 font-medium">
-              Curated listings from Mumbai's top startups and tech companies — posted by community partners.
+              Curated listings from Mumbai&apos;s top startups and tech companies — posted by community partners.
             </p>
           </div>
 

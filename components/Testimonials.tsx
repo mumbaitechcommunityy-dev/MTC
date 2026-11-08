@@ -34,7 +34,7 @@ export default function Testimonials() {
           key={active}
           className="relative px-8 md:px-14 py-10 rounded-2xl mb-8 transition-all duration-500 bg-white border border-gray-200 shadow-sm"
         >
-          <div className="text-6xl text-left mb-2 text-gray-200 font-display leading-none">"</div>
+          <div className="text-6xl text-left mb-2 text-gray-200 font-display leading-none">&ldquo;</div>
           <p className="text-lg md:text-2xl text-black font-medium leading-relaxed mb-8 italic">
             {t.quote}
           </p>

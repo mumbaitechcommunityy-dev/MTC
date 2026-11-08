@@ -1,6 +1,5 @@
 import { Users, CalendarDays, Globe2, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 
 export const metadata = {
   title: "About Us — Mumbai Tech Community",
@@ -46,7 +45,7 @@ export default function AboutPage() {
               Our Story
             </div>
             <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-gray-900 leading-[1.1] mb-6">
-              Building Mumbai's <br className="hidden sm:block" />
+              Building Mumbai&apos;s <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">tech ecosystem.</span>
             </h1>
             <p className="mx-auto max-w-2xl text-lg sm:text-xl text-gray-500 font-medium leading-relaxed">
@@ -70,7 +69,7 @@ export default function AboutPage() {
                     Mumbai has always been the financial capital, but the tech scene was fragmented. Builders were working in silos, struggling to find like-minded peers, co-founders, or local mentorship.
                   </p>
                   <p>
-                    We started the <strong className="text-gray-900 font-semibold">Mumbai Tech Community</strong> to change that. We believe that density and serendipity are the key ingredients for innovation. By hosting regular meetups, hackathons, and bringing people together, we're building the infrastructure for Mumbai's next generation of startups.
+                    We started the <strong className="text-gray-900 font-semibold">Mumbai Tech Community</strong> to change that. We believe that density and serendipity are the key ingredients for innovation. By hosting regular meetups, hackathons, and bringing people together, we&apos;re building the infrastructure for Mumbai&apos;s next generation of startups.
                   </p>
                 </div>
               </div>
@@ -87,7 +86,7 @@ export default function AboutPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 mb-4">
                         <Users className="h-6 w-6" />
                       </div>
-                      <h3 className="text-4xl font-bold text-gray-900 mb-1">3,200+</h3>
+                      <h3 className="text-4xl font-bold text-gray-900 mb-1">10,000+</h3>
                       <p className="text-sm font-medium text-gray-500">Active Members</p>
                     </div>
 
@@ -160,7 +159,7 @@ export default function AboutPage() {
                   Ready to shape the future of Mumbai?
                 </h2>
                 <p className="text-lg text-white/80 mb-8 max-w-xl">
-                  Whether you want to attend our next meetup, share an opportunity, or partner with us, we'd love to have you onboard.
+                  Whether you want to attend our next meetup, share an opportunity, or partner with us, we&apos;d love to have you onboard.
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Link href="/join" className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-base font-semibold transition-all bg-white text-black hover:bg-gray-100 h-12 px-8 rounded-full shadow-lg hover:-translate-y-0.5">
