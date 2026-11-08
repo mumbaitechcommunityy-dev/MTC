@@ -11,8 +11,6 @@ const LINKS = [
   { href: "/discover", label: "Discover" },
   { href: "/events", label: "Events" },
   { href: "/opportunities", label: "Opportunities" },
-  { href: "/#community", label: "Community" },
-  { href: "/#sponsors", label: "Sponsors" },
 ];
 
 export default function Navbar() {
@@ -21,52 +19,88 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const isHome = pathname === "/";
+  const isDarkPage = pathname === "/discover";
   const applyScrolledStyle = isHome ? scrolled : true;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        applyScrolledStyle ? "bg-white/80 backdrop-blur-md border-b border-gray-200" : "bg-transparent"
+        isDarkPage
+          ? "bg-[#07080c]/90 backdrop-blur-md border-b border-white/10"
+          : applyScrolledStyle
+          ? "bg-white/90 backdrop-blur-md border-b border-gray-200/80 shadow-xs"
+          : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 transition-transform hover:scale-105">
+        <Link href="/" className="flex items-center gap-2.5 transition-transform hover:scale-105 shrink-0">
           <Image
             src="/official_logo.jpeg"
             alt="Mumbai Tech Community"
-            width={40}
-            height={40}
-            className="w-10 h-10 rounded-full object-cover ring-2 ring-gray-200"
+            width={38}
+            height={38}
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ${
+              isDarkPage ? "ring-white/20" : applyScrolledStyle ? "ring-gray-200" : "ring-white/30"
+            }`}
             priority
           />
-          <span className={`font-bold text-lg leading-none tracking-tight hidden sm:block transition-colors ${applyScrolledStyle ? "text-black" : "text-white"}`}>
-            Mumbai <span className={`font-medium transition-colors ${applyScrolledStyle ? "text-gray-500" : "text-white/80"}`}>Tech</span>
+          <span
+            className={`font-bold text-base sm:text-lg leading-none tracking-tight transition-colors ${
+              isDarkPage || !applyScrolledStyle ? "text-white" : "text-black"
+            }`}
+          >
+            Mumbai{" "}
+            <span
+              className={`font-medium transition-colors ${
+                isDarkPage
+                  ? "text-neon"
+                  : applyScrolledStyle
+                  ? "text-gray-500"
+                  : "text-white/80"
+              }`}
+            >
+              Tech
+            </span>
           </span>
         </Link>
 
-        {/* Desktop Links */}
-        <div className={`hidden md:flex items-center p-1 rounded-full transition-colors ${applyScrolledStyle ? "bg-gray-100/80" : "bg-white/10 backdrop-blur-sm"}`}>
+        {/* Desktop Links (Removed Community and Sponsors as requested) */}
+        <div
+          className={`hidden md:flex items-center p-1 rounded-full transition-colors ${
+            isDarkPage
+              ? "bg-white/[0.07] border border-white/10"
+              : applyScrolledStyle
+              ? "bg-gray-100/90 border border-gray-200/50"
+              : "bg-white/10 backdrop-blur-sm border border-white/10"
+          }`}
+        >
           {LINKS.map((l) => {
-            const isActive = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+            const isActive = pathname.startsWith(l.href);
             return (
               <Link
                 key={l.label}
                 href={l.href}
                 className={`text-sm font-semibold px-4 py-1.5 rounded-full transition-all ${
-                  isActive 
-                    ? applyScrolledStyle 
-                      ? "bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.08)]" 
+                  isActive
+                    ? isDarkPage
+                      ? "bg-neon text-black font-bold shadow-[0_0_12px_rgba(57,255,20,0.3)]"
+                      : applyScrolledStyle
+                      ? "bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                       : "bg-white/20 text-white shadow-sm"
+                    : isDarkPage
+                    ? "text-white/70 hover:text-white hover:bg-white/10"
                     : applyScrolledStyle
-                      ? "text-gray-500 hover:text-black hover:bg-black/5"
-                      : "text-white/80 hover:text-white hover:bg-white/10"
+                    ? "text-gray-600 hover:text-black hover:bg-black/5"
+                    : "text-white/80 hover:text-white hover:bg-white/10"
                 }`}
               >
                 {l.label}
@@ -81,7 +115,7 @@ export default function Navbar() {
             href="https://www.vybedriven.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="press-scale inline-flex items-center justify-center rounded-full bg-black border border-white/15 px-3.5 py-1.5 shadow-sm transition-all hover:bg-black/90 hover:border-white/30 hover:-translate-y-0.5 group"
+            className="press-scale inline-flex items-center justify-center rounded-full bg-black border border-white/20 px-3.5 py-1.5 shadow-sm transition-all hover:bg-black/90 hover:border-white/40 hover:-translate-y-0.5 group"
             aria-label="Vybe Driven"
           >
             <Image
@@ -95,15 +129,23 @@ export default function Navbar() {
           </a>
           <Link
             href="/join"
-            className="press-scale inline-flex items-center justify-center rounded-full bg-black px-4 py-2 text-sm font-medium text-white shadow transition-all hover:bg-black/90 hover:-translate-y-0.5"
+            className={`press-scale inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
+              isDarkPage
+                ? "bg-neon text-black hover:bg-neon/90 shadow-[0_0_15px_rgba(57,255,20,0.25)]"
+                : "bg-black text-white hover:bg-black/90 shadow"
+            }`}
           >
             Join community
           </Link>
         </div>
 
-        {/* Mobile Toggle */}
+        {/* Mobile Toggle Button */}
         <button
-          className={`md:hidden p-2 transition-colors ${applyScrolledStyle ? "text-gray-500 hover:text-black" : "text-white/80 hover:text-white"}`}
+          className={`md:hidden p-2 rounded-lg transition-colors ${
+            isDarkPage || !applyScrolledStyle
+              ? "text-white hover:bg-white/10"
+              : "text-gray-700 hover:bg-gray-100"
+          }`}
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >
@@ -111,25 +153,48 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Dropdown */}
       {open && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 p-6 flex flex-col gap-4 shadow-xl">
-          {LINKS.map((l) => (
-            <Link
-              key={l.label}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="text-lg font-bold text-gray-600 hover:text-black"
-            >
-              {l.label}
-            </Link>
-          ))}
-          <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-gray-100">
+        <div
+          className={`md:hidden absolute top-full left-0 right-0 p-5 flex flex-col gap-3 shadow-2xl transition-all border-b ${
+            isDarkPage
+              ? "bg-[#0b0c12] border-white/10 text-white"
+              : "bg-white border-gray-200 text-black"
+          }`}
+        >
+          {LINKS.map((l) => {
+            const isActive = pathname.startsWith(l.href);
+            return (
+              <Link
+                key={l.label}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className={`text-base font-semibold px-3 py-2.5 rounded-xl transition-colors flex items-center justify-between ${
+                  isActive
+                    ? isDarkPage
+                      ? "bg-neon/15 text-neon border border-neon/30"
+                      : "bg-gray-100 text-black font-bold"
+                    : isDarkPage
+                    ? "text-white/80 hover:text-white hover:bg-white/5"
+                    : "text-gray-700 hover:text-black hover:bg-gray-50"
+                }`}
+              >
+                <span>{l.label}</span>
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-neon" />}
+              </Link>
+            );
+          })}
+
+          <div
+            className={`flex flex-col gap-3 mt-2 pt-4 border-t ${
+              isDarkPage ? "border-white/10" : "border-gray-100"
+            }`}
+          >
             <a
               href="https://www.vybedriven.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 rounded-xl flex items-center justify-center bg-black border border-white/15 shadow-sm"
+              className="py-2.5 rounded-xl flex items-center justify-center bg-black border border-white/20 shadow-sm"
               onClick={() => setOpen(false)}
               aria-label="Vybe Driven"
             >
@@ -143,7 +208,11 @@ export default function Navbar() {
             </a>
             <Link
               href="/join"
-              className="py-3 rounded-xl font-bold text-center bg-black text-white"
+              className={`py-3 rounded-xl font-bold text-center text-sm transition-all ${
+                isDarkPage
+                  ? "bg-neon text-black hover:bg-neon/90"
+                  : "bg-black text-white hover:bg-black/90"
+              }`}
               onClick={() => setOpen(false)}
             >
               Join community
