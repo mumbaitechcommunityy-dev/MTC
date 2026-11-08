@@ -19,12 +19,6 @@ const TEAM = [
     image: "bg-purple-100 text-purple-600",
     initials: "SS"
   },
-  {
-    name: "Vaibhav Dubey",
-    role: "Developer Relations",
-    image: "bg-orange-100 text-orange-600",
-    initials: "VD"
-  },
 ];
 
 export default function AboutPage() {
