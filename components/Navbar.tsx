@@ -13,7 +13,6 @@ const LINKS = [
   { href: "/opportunities", label: "Opportunities" },
   { href: "/#community", label: "Community" },
   { href: "/#sponsors", label: "Sponsors" },
-  { href: "/about", label: "About Us" },
 ];
 
 export default function Navbar() {

@@ -40,7 +40,6 @@ const FOOTER_LINKS = {
     { label: "Discover", href: "/discover" },
   ],
   Company: [
-    { label: "About MTC", href: "/about" },
     { label: "Join Us", href: "/join" },
     { label: "Sponsors & Partners", href: "/#sponsors" },
     { label: "Blog", href: "/blog" },
