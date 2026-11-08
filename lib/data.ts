@@ -10,10 +10,10 @@ export const INDIAN_STATES = [
 ];
 
 export const STATS = [
-  { label: "Members", value: 10000, suffix: "+" },
+  { label: "Members", value: 50000, suffix: "+" },
   { label: "Events Run", value: 64, suffix: "+" },
   { label: "Cities Reached", value: 8, suffix: "" },
-  { label: "Partners", value: 24, suffix: "+" },
+  { label: "PARTNERS & SPONSORS", value: 50, suffix: "+" },
 ];
 
 export const EVENTS = [
