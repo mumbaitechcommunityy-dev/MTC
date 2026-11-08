@@ -72,7 +72,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm mb-6 leading-relaxed text-gray-500">
-              Mumbai&apos;s #1 tech community. Connecting 10,000+ developers, founders, and designers — students to seniors.
+              Mumbai&apos;s #1 tech community. Connecting 50,000+ developers, founders, and designers — students to seniors.
             </p>
             <div className="flex gap-4">
               {[

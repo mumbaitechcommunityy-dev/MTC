@@ -86,7 +86,7 @@ export default function AboutPage() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 mb-4">
                         <Users className="h-6 w-6" />
                       </div>
-                      <h3 className="text-4xl font-bold text-gray-900 mb-1">10,000+</h3>
+                      <h3 className="text-4xl font-bold text-gray-900 mb-1">50,000+</h3>
                       <p className="text-sm font-medium text-gray-500">Active Members</p>
                     </div>
 

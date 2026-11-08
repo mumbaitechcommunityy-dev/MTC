@@ -10,6 +10,7 @@ interface PartnerItem {
 
 // Line 1: Corporate & Industry Sponsors
 const SPONSORS: PartnerItem[] = [
+  { name: "Unstop", logo: "/partners/unstop.svg", badge: true },
   { name: "Google Developers", logo: "/partners/google-developers.webp", badge: true },
   { name: "GitHub", logo: "/partners/github.webp", badge: false },
   { name: "Cisco", logo: "/partners/cisco.webp", badge: false },
@@ -109,29 +110,7 @@ export default function CircularSponsors() {
         </div>
       </div>
 
-      {/* Metrics Bar */}
-      <div className="max-w-4xl mx-auto w-full px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-center border-t border-gray-800/80 pt-12 relative z-10">
-        <div>
-          <div className="text-5xl font-display mb-2">50+</div>
-          <div className="text-xs font-bold uppercase tracking-widest text-gray-500">
-            SPONSORS &amp; PARTNERS
-          </div>
-        </div>
-        <div className="md:border-l md:border-r border-gray-800/80">
-          <div className="text-5xl font-display mb-2">5+</div>
-          <div className="text-xs font-bold uppercase tracking-widest text-gray-500">
-            YEARS RUNNING
-          </div>
-        </div>
-        <div>
-          <div className="text-5xl font-display mb-2">120K+</div>
-          <div className="text-xs font-bold uppercase tracking-widest text-gray-500">
-            CAMPUS REACH
-          </div>
-        </div>
-      </div>
-
-      <div className="text-center mt-12 relative z-10">
+      <div className="text-center mt-16 relative z-10">
         <a
           href="mailto:sponsor@mumbaitechcommunity.in"
           className="inline-flex items-center gap-2 text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full"
