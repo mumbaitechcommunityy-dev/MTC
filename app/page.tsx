@@ -36,8 +36,8 @@ export default function HomePage() {
 
   return (
     <div className="bg-white">
-      {/* ====== HERO ====== */}
-      <section className="relative pt-32 pb-24 overflow-hidden border-b border-gray-200">
+      {/* ====== HERO / ABOUT MTC ====== */}
+      <section id="about" className="relative pt-32 pb-24 overflow-hidden border-b border-gray-200">
         {/* Mumbai City Background with Subtle Overlay */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-100 pointer-events-none"
@@ -56,7 +56,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-lg md:text-xl max-w-2xl mb-12 leading-relaxed text-gray-600 font-medium">
-            From college freshers to Series B founders — 10,000+ developers, designers, and
+            From college freshers to Series B founders — 50,000+ developers, designers, and
             entrepreneurs building together. Join Mumbai&apos;s fastest-growing tech community.
           </p>
 
@@ -69,10 +69,10 @@ export default function HomePage() {
               Join Free — No Cost <ArrowRight size={18} />
             </Link>
             <Link
-              href="/events"
+              href="/#gallery"
               className="flex items-center gap-2 px-8 py-4 rounded-full font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"
             >
-              Browse Events
+              MTC Gallery
             </Link>
           </div>
         </div>

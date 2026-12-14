@@ -60,7 +60,7 @@ export default function JoinPage() {
                   <div>
                     <h3 className="font-display font-semibold text-black">Member network</h3>
                     <p className="text-sm text-gray-500">
-                      Connect with 10,000+ developers, designers, students, and founders in Mumbai.
+                      Connect with 50,000+ developers, designers, students, and founders in Mumbai.
                     </p>
                   </div>
                 </div>
@@ -104,7 +104,7 @@ export default function JoinPage() {
                     Welcome to the Community!
                   </h3>
                   <p className="text-gray-500 max-w-sm mx-auto mb-6">
-                    Thank you for joining, {formData.name}. We&apos;ve sent a confirmation to {formData.email}.
+                    Thank you for joining, {formData.name}. Your request has been recorded — our team will reach out to {formData.email} soon.
                   </p>
                   <button
                     onClick={() => {

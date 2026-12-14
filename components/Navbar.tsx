@@ -8,39 +8,52 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const LINKS = [
-  { href: "/discover", label: "Discover" },
-  { href: "/events", label: "Events" },
-  { href: "/opportunities", label: "Opportunities" },
+  { href: "/#about", id: "about", label: "About MTC" },
+  { href: "/#sponsors", id: "sponsors", label: "Partners & Sponsors" },
+  { href: "/#gallery", id: "gallery", label: "MTC Gallery" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("about");
   const pathname = usePathname();
 
   const isHome = pathname === "/";
-  const isDarkPage = pathname === "/discover";
   const applyScrolledStyle = isHome ? scrolled : true;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+
+      if (window.location.pathname === "/") {
+        const offset = 140;
+        const galleryEl = document.getElementById("gallery");
+        const sponsorsEl = document.getElementById("sponsors");
+
+        if (galleryEl && galleryEl.getBoundingClientRect().top <= offset) {
+          setActiveSection("gallery");
+        } else if (sponsorsEl && sponsorsEl.getBoundingClientRect().top <= offset) {
+          setActiveSection("sponsors");
+        } else {
+          setActiveSection("about");
+        }
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-
 
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isDarkPage
-          ? "bg-[#07080c]/90 backdrop-blur-md border-b border-white/10"
-          : applyScrolledStyle
+        applyScrolledStyle
           ? "bg-white/90 backdrop-blur-md border-b border-gray-200/80 shadow-xs"
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 transition-transform hover:scale-105 shrink-0">
           <Image
@@ -49,23 +62,19 @@ export default function Navbar() {
             width={38}
             height={38}
             className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ring-2 ${
-              isDarkPage ? "ring-white/20" : applyScrolledStyle ? "ring-gray-200" : "ring-white/30"
+              applyScrolledStyle ? "ring-gray-200" : "ring-white/30"
             }`}
             priority
           />
           <span
             className={`font-bold text-base sm:text-lg leading-none tracking-tight transition-colors ${
-              isDarkPage || !applyScrolledStyle ? "text-white" : "text-black"
+              !applyScrolledStyle ? "text-white" : "text-black"
             }`}
           >
             Mumbai{" "}
             <span
               className={`font-medium transition-colors ${
-                isDarkPage
-                  ? "text-neon"
-                  : applyScrolledStyle
-                  ? "text-gray-500"
-                  : "text-white/80"
+                applyScrolledStyle ? "text-gray-500" : "text-white/80"
               }`}
             >
               Tech
@@ -73,31 +82,26 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Links (Removed Community and Sponsors as requested) */}
+        {/* Desktop Links */}
         <div
           className={`hidden md:flex items-center p-1 rounded-full transition-colors ${
-            isDarkPage
-              ? "bg-white/[0.07] border border-white/10"
-              : applyScrolledStyle
+            applyScrolledStyle
               ? "bg-gray-100/90 border border-gray-200/50"
               : "bg-white/10 backdrop-blur-sm border border-white/10"
           }`}
         >
           {LINKS.map((l) => {
-            const isActive = pathname.startsWith(l.href);
+            const isActive = isHome && activeSection === l.id;
             return (
               <Link
                 key={l.label}
                 href={l.href}
-                className={`text-sm font-semibold px-4 py-1.5 rounded-full transition-all ${
+                onClick={() => setActiveSection(l.id)}
+                className={`text-xs lg:text-sm font-semibold px-3 lg:px-4 py-1.5 rounded-full whitespace-nowrap transition-all ${
                   isActive
-                    ? isDarkPage
-                      ? "bg-neon text-black font-bold shadow-[0_0_12px_rgba(57,255,20,0.3)]"
-                      : applyScrolledStyle
+                    ? applyScrolledStyle
                       ? "bg-white text-black shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
                       : "bg-white/20 text-white shadow-sm"
-                    : isDarkPage
-                    ? "text-white/70 hover:text-white hover:bg-white/10"
                     : applyScrolledStyle
                     ? "text-gray-600 hover:text-black hover:bg-black/5"
                     : "text-white/80 hover:text-white hover:bg-white/10"
@@ -110,7 +114,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3 shrink-0">
           <a
             href="https://www.vybedriven.in/"
             target="_blank"
@@ -129,11 +133,7 @@ export default function Navbar() {
           </a>
           <Link
             href="/join"
-            className={`press-scale inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
-              isDarkPage
-                ? "bg-neon text-black hover:bg-neon/90 shadow-[0_0_15px_rgba(57,255,20,0.25)]"
-                : "bg-black text-white hover:bg-black/90 shadow"
-            }`}
+            className="press-scale inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 bg-black text-white hover:bg-black/90 shadow"
           >
             Join community
           </Link>
@@ -142,7 +142,7 @@ export default function Navbar() {
         {/* Mobile Toggle Button */}
         <button
           className={`md:hidden p-2 rounded-lg transition-colors ${
-            isDarkPage || !applyScrolledStyle
+            !applyScrolledStyle
               ? "text-white hover:bg-white/10"
               : "text-gray-700 hover:bg-gray-100"
           }`}
@@ -155,41 +155,29 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {open && (
-        <div
-          className={`md:hidden absolute top-full left-0 right-0 p-5 flex flex-col gap-3 shadow-2xl transition-all border-b ${
-            isDarkPage
-              ? "bg-[#0b0c12] border-white/10 text-white"
-              : "bg-white border-gray-200 text-black"
-          }`}
-        >
+        <div className="md:hidden absolute top-full left-0 right-0 p-5 flex flex-col gap-3 shadow-2xl transition-all border-b bg-white border-gray-200 text-black">
           {LINKS.map((l) => {
-            const isActive = pathname.startsWith(l.href);
+            const isActive = isHome && activeSection === l.id;
             return (
               <Link
                 key={l.label}
                 href={l.href}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setActiveSection(l.id);
+                  setOpen(false);
+                }}
                 className={`text-base font-semibold px-3 py-2.5 rounded-xl transition-colors flex items-center justify-between ${
                   isActive
-                    ? isDarkPage
-                      ? "bg-neon/15 text-neon border border-neon/30"
-                      : "bg-gray-100 text-black font-bold"
-                    : isDarkPage
-                    ? "text-white/80 hover:text-white hover:bg-white/5"
+                    ? "bg-gray-100 text-black font-bold"
                     : "text-gray-700 hover:text-black hover:bg-gray-50"
                 }`}
               >
                 <span>{l.label}</span>
-                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-neon" />}
               </Link>
             );
           })}
 
-          <div
-            className={`flex flex-col gap-3 mt-2 pt-4 border-t ${
-              isDarkPage ? "border-white/10" : "border-gray-100"
-            }`}
-          >
+          <div className="flex flex-col gap-3 mt-2 pt-4 border-t border-gray-100">
             <a
               href="https://www.vybedriven.in/"
               target="_blank"
@@ -208,11 +196,7 @@ export default function Navbar() {
             </a>
             <Link
               href="/join"
-              className={`py-3 rounded-xl font-bold text-center text-sm transition-all ${
-                isDarkPage
-                  ? "bg-neon text-black hover:bg-neon/90"
-                  : "bg-black text-white hover:bg-black/90"
-              }`}
+              className="py-3 rounded-xl font-bold text-center text-sm transition-all bg-black text-white hover:bg-black/90"
               onClick={() => setOpen(false)}
             >
               Join community

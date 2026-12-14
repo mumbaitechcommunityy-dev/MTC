@@ -7,7 +7,7 @@ import Preloader from "@/components/Preloader";
 export const metadata: Metadata = {
   title: "Mumbai Tech Community — Hackathons, Meetups & Developer Events in Mumbai",
   description:
-    "Join 3,200+ developers, founders & tech enthusiasts in Mumbai. Discover hackathons, AI workshops, startup meetups, internships and tech jobs. Mumbai's #1 tech community.",
+    "Join 50,000+ developers, founders & tech enthusiasts in Mumbai. Discover hackathons, AI workshops, startup meetups, internships and tech jobs. Mumbai's #1 tech community.",
   keywords: [
     "tech community Mumbai",
     "developer meetup Mumbai",
@@ -47,7 +47,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: "Mumbai Tech Community",
   url: "https://www.mumbaitechcommunity.in",
-  logo: "https://www.mumbaitechcommunity.in/logo.png",
+  logo: "https://www.mumbaitechcommunity.in/official_logo.jpeg",
   description:
     "Mumbai's premier tech community for developers, founders, and designers.",
   address: {

@@ -12,7 +12,6 @@ interface PartnerItem {
 const SPONSORS: PartnerItem[] = [
   { name: "Unstop", logo: "/partners/unstop.svg", badge: true },
   { name: "Google Developers", logo: "/partners/google-developers.webp", badge: true },
-  { name: "GitHub", logo: "/partners/github.webp", badge: false },
   { name: "Cisco", logo: "/partners/cisco.webp", badge: false },
   { name: "Pizza Hut", logo: "/partners/pizza-hut.webp", badge: false },
   { name: "n8n", logo: "/partners/n8n.webp", badge: false },
@@ -69,7 +68,7 @@ export default function CircularSponsors() {
   return (
     <section
       id="sponsors"
-      className="py-24 bg-black text-white relative flex flex-col items-center overflow-hidden"
+      className="py-24 bg-black text-white relative flex flex-col items-center overflow-hidden scroll-mt-16"
     >
       {/* Background ambient neon glow */}
       <div className="pointer-events-none absolute inset-x-[15%] top-1/2 h-56 -translate-y-1/2 rounded-full bg-emerald-500/10 blur-3xl" />

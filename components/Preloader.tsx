@@ -14,7 +14,7 @@ export default function Preloader() {
     const timer = setTimeout(() => {
       setIsLoading(false);
       document.body.style.overflow = "unset";
-    }, 2000); // 2 seconds animation
+    }, 950);
 
     return () => {
       clearTimeout(timer);
@@ -29,7 +29,7 @@ export default function Preloader() {
           key="preloader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.45, ease: "easeInOut" }}
           className="fixed inset-0 z-100 flex items-center justify-center bg-white"
         >
           <motion.div

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Home, Calendar, Compass } from "lucide-react";
+import { Home, Handshake, Images } from "lucide-react";
 
 export default function NotFound() {
   return (
@@ -23,16 +23,16 @@ export default function NotFound() {
             <Home size={16} /> Back to Home
           </Link>
           <Link
-            href="/events"
+            href="/#sponsors"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-gray-900 bg-white border border-gray-200 hover:bg-gray-50 transition-all hover:-translate-y-0.5 shadow-sm text-sm"
           >
-            <Calendar size={16} /> Explore Events
+            <Handshake size={16} /> Partners &amp; Sponsors
           </Link>
           <Link
-            href="/discover"
+            href="/#gallery"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-gray-900 bg-white border border-gray-200 hover:bg-gray-50 transition-all hover:-translate-y-0.5 shadow-sm text-sm"
           >
-            <Compass size={16} /> Discover
+            <Images size={16} /> MTC Gallery
           </Link>
         </div>
       </div>

@@ -44,7 +44,10 @@ export default function GallerySectionGlobe() {
   const zMultiplier = isMobile ? 30 : isTablet ? 38 : 45;
 
   return (
-    <section className="relative w-full h-[680px] sm:h-[780px] md:h-[880px] bg-black overflow-hidden flex items-center justify-center">
+    <section
+      id="gallery"
+      className="relative w-full h-[680px] sm:h-[780px] md:h-[880px] bg-black overflow-hidden flex items-center justify-center scroll-mt-16"
+    >
       {/* Background styling for the dark gallery look */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-gray-950 via-black to-black opacity-95" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-neon/[0.04] blur-3xl rounded-full" />
