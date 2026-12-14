@@ -67,15 +67,16 @@ export default function Footer() {
             </p>
             <div className="flex gap-4">
               {[
-                { icon: TwitterIcon, href: "https://twitter.com/mumbaitechwc" },
-                { icon: LinkedinIcon, href: "https://linkedin.com/company/mumbaitechwc" },
-                { icon: InstagramIcon, href: "https://instagram.com/mumbaitechwc" },
-              ].map(({ icon: Icon, href }, i) => (
+                { icon: TwitterIcon, href: "https://x.com/MumbaitechComm", label: "X (Twitter)" },
+                { icon: LinkedinIcon, href: "https://www.linkedin.com/company/mumbai-tech-community/", label: "LinkedIn" },
+                { icon: InstagramIcon, href: "https://www.instagram.com/mumbaitechcommunity/", label: "Instagram" },
+              ].map(({ icon: Icon, href, label }, i) => (
                 <a
                   key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110 bg-gray-50 border border-gray-200 text-gray-500 hover:text-black hover:border-gray-400"
                 >
                   <Icon size={15} />

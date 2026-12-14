@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mumbai Tech Community",
     description: "Hackathons, meetups, jobs & developer events in Mumbai.",
-    site: "@mumbaitechwc",
+    site: "@MumbaitechComm",
   },
   robots: {
     index: true,
@@ -56,9 +56,9 @@ const organizationSchema = {
     addressCountry: "IN",
   },
   sameAs: [
-    "https://twitter.com/mumbaitechwc",
-    "https://linkedin.com/company/mumbaitechwc",
-    "https://github.com/mumbaitechwc",
+    "https://x.com/MumbaitechComm",
+    "https://www.linkedin.com/company/mumbai-tech-community/",
+    "https://www.instagram.com/mumbaitechcommunity/",
   ],
 };
 
