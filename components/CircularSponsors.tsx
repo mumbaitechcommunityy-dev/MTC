@@ -68,20 +68,20 @@ export default function CircularSponsors() {
   return (
     <section
       id="sponsors"
-      className="py-24 bg-black text-white relative flex flex-col items-center overflow-hidden scroll-mt-16"
+      className="py-16 sm:py-24 bg-black text-white relative flex flex-col items-center overflow-hidden scroll-mt-16"
     >
       {/* Background ambient neon glow */}
       <div className="pointer-events-none absolute inset-x-[15%] top-1/2 h-56 -translate-y-1/2 rounded-full bg-emerald-500/10 blur-3xl" />
 
       {/* Header */}
-      <div className="max-w-7xl mx-auto px-6 text-center relative z-10 mb-12">
-        <div className="text-xs font-bold uppercase tracking-widest mb-4 text-gray-500">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10 mb-10 sm:mb-12">
+        <div className="text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4 text-gray-500">
           PARTNERS &amp; SPONSORS
         </div>
-        <h2 className="text-5xl md:text-6xl font-display mb-4">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-display mb-3 sm:mb-4">
           POWERED BY THE BEST
         </h2>
-        <p className="text-gray-400 font-medium max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base text-gray-400 font-medium max-w-2xl mx-auto">
           Collaborating with industry leaders, engineering colleges, and developer ecosystems across Mumbai.
         </p>
       </div>
@@ -109,10 +109,10 @@ export default function CircularSponsors() {
         </div>
       </div>
 
-      <div className="text-center mt-16 relative z-10">
+      <div className="text-center mt-12 sm:mt-16 px-4 relative z-10">
         <a
           href="mailto:sponsor@mumbaitechcommunity.in"
-          className="inline-flex items-center gap-2 text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-6 py-3 rounded-full"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-5 sm:px-6 py-3 rounded-full"
         >
           INTERESTED IN SPONSORING? GET IN TOUCH &rarr;
         </a>

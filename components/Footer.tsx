@@ -29,7 +29,7 @@ function InstagramIcon({ size = 15 }: { size?: number }) {
 
 const FOOTER_LINKS = {
   Community: [
-    { label: "About MTC", href: "/#about" },
+    { label: "About MTC", href: "/about" },
     { label: "Partners & Sponsors", href: "/#sponsors" },
     { label: "MTC Gallery", href: "/#gallery" },
   ],

@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const LINKS = [
-  { href: "/#about", id: "about", label: "About MTC" },
+  { href: "/about", id: "about", label: "About MTC" },
   { href: "/#sponsors", id: "sponsors", label: "Partners & Sponsors" },
   { href: "/#gallery", id: "gallery", label: "MTC Gallery" },
 ];
@@ -91,7 +91,7 @@ export default function Navbar() {
           }`}
         >
           {LINKS.map((l) => {
-            const isActive = isHome && activeSection === l.id;
+            const isActive = l.href === "/about" ? pathname === "/about" : isHome && activeSection === l.id;
             return (
               <Link
                 key={l.label}
@@ -157,7 +157,7 @@ export default function Navbar() {
       {open && (
         <div className="md:hidden absolute top-full left-0 right-0 p-5 flex flex-col gap-3 shadow-2xl transition-all border-b bg-white border-gray-200 text-black">
           {LINKS.map((l) => {
-            const isActive = isHome && activeSection === l.id;
+            const isActive = l.href === "/about" ? pathname === "/about" : isHome && activeSection === l.id;
             return (
               <Link
                 key={l.label}

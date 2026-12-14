@@ -44,14 +44,14 @@ function AnimatedCounter({ target, suffix }: { target: number; suffix: string })
 
 export default function StatsBar() {
   return (
-    <section className="py-16 px-6 bg-gray-50 border-b border-gray-200">
-      <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+    <section className="py-12 sm:py-16 px-4 sm:px-6 bg-gray-50 border-b border-gray-200">
+      <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
         {STATS.map((stat, i) => (
           <div key={i} className="text-center">
-            <div className="text-4xl md:text-5xl font-display mb-2 text-black">
+            <div className="text-3xl sm:text-4xl md:text-5xl font-display mb-1.5 sm:mb-2 text-black">
               <AnimatedCounter target={stat.value} suffix={stat.suffix} />
             </div>
-            <div className="text-sm font-medium uppercase tracking-widest text-gray-500">
+            <div className="text-xs sm:text-sm font-medium uppercase tracking-widest text-gray-500">
               {stat.label}
             </div>
           </div>

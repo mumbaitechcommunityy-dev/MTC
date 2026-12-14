@@ -37,7 +37,7 @@ export default function HomePage() {
   return (
     <div className="bg-white">
       {/* ====== HERO / ABOUT MTC ====== */}
-      <section id="about" className="relative pt-32 pb-24 overflow-hidden border-b border-gray-200">
+      <section id="about" className="relative pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden border-b border-gray-200">
         {/* Mumbai City Background with Subtle Overlay */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-100 pointer-events-none"
@@ -48,29 +48,29 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 z-0 bg-linear-to-b from-black/20 via-white/50 to-white pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           {/* Headline */}
-          <h1 className="text-6xl md:text-8xl font-display text-black leading-none mb-8 max-w-5xl tracking-tight">
+          <h1 className="text-5xl sm:text-6xl md:text-8xl font-display text-black leading-none mb-6 sm:mb-8 max-w-5xl tracking-tight">
             WHERE MUMBAI&apos;S BUILDERS<br />
             LEARN, SHIP & CONNECT
           </h1>
 
-          <p className="text-lg md:text-xl max-w-2xl mb-12 leading-relaxed text-gray-600 font-medium">
+          <p className="text-base sm:text-lg md:text-xl max-w-2xl mb-8 sm:mb-12 leading-relaxed text-gray-600 font-medium">
             From college freshers to Series B founders — 50,000+ developers, designers, and
             entrepreneurs building together. Join Mumbai&apos;s fastest-growing tech community.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap gap-4 mb-16">
+          <div className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-16">
             <Link
               href="/join"
-              className="flex items-center gap-2 px-8 py-4 rounded-full font-bold text-white bg-black transition-all hover:scale-105 hover:bg-gray-900 shadow-xl"
+              className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold text-white bg-black transition-all hover:scale-105 hover:bg-gray-900 shadow-xl"
             >
               Join Free — No Cost <ArrowRight size={18} />
             </Link>
             <Link
               href="/#gallery"
-              className="flex items-center gap-2 px-8 py-4 rounded-full font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"
+              className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"
             >
               MTC Gallery
             </Link>
