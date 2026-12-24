@@ -1,10 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Users, Sparkles, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Users, Sparkles, Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+
+const MTC_EMAIL = "mumbaitechcommunityy@gmail.com";
 
 export default function JoinPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -12,10 +16,40 @@ export default function JoinPage() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.name && formData.email) {
+    if (!formData.name || !formData.email) return;
+
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${MTC_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `New MTC Community Member: ${formData.name}`,
+          _template: "table",
+          _captcha: "false",
+          Name: formData.name,
+          Email: formData.email,
+          Interests: formData.interest || "Not specified",
+          Message: formData.message || "None",
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
       setSubmitted(true);
+    } catch {
+      setError(`Could not submit automatically. Please email us at ${MTC_EMAIL}.`);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -174,12 +208,29 @@ export default function JoinPage() {
                     />
                   </div>
 
+                  {error && (
+                    <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700">
+                      <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:pointer-events-none disabled:opacity-50 bg-black text-white hover:bg-black/90 h-10 px-4 py-2 w-full rounded-full shadow-md hover:-translate-y-0.5 press-scale cursor-pointer"
                   >
-                    <Send className="mr-2 h-4 w-4" />
-                    Join the community
+                    {submitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Submitting...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="mr-2 h-4 w-4" />
+                        Join the community
+                      </>
+                    )}
                   </button>
 
                   <p className="text-center text-xs text-gray-500 mt-4">

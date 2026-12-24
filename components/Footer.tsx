@@ -34,7 +34,7 @@ const FOOTER_LINKS = {
   ],
   Company: [
     { label: "Join Us", href: "/join" },
-    { label: "Sponsor Us", href: "mailto:sponsor@mumbaitechcommunity.in" },
+    { label: "Sponsor Us", href: "mailto:mumbaitechcommunityy@gmail.com?subject=Partnership%20Inquiry%20%E2%80%94%20MTC" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },

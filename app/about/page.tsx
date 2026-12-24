@@ -304,7 +304,7 @@ export default function AboutPage() {
                   Join Community <ArrowRight size={16} />
                 </Link>
                 <a
-                  href="mailto:sponsor@mumbaitechcommunity.in"
+                  href="mailto:mumbaitechcommunityy@gmail.com?subject=Partnership%20Inquiry%20%E2%80%94%20MTC"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gray-200 text-black text-sm font-bold hover:border-gray-400 transition-all"
                 >
                   Partner With Us

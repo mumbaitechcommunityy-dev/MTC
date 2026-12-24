@@ -34,7 +34,7 @@ export default function CodeOfConductPage() {
       sections={SECTIONS}
       contactTitle="Report a Conduct Incident"
       contactDescription="All reports are handled confidentially by senior community leads. No retaliation is tolerated."
-      contactEmail="lead@mumbaitechcommunity.in"
+      contactEmail="mumbaitechcommunityy@gmail.com"
     >
       <section id="pledge" className="scroll-mt-28">
         <h2 className="text-xl font-bold text-gray-900 mb-3">1. Our Pledge</h2>
@@ -93,8 +93,8 @@ export default function CodeOfConductPage() {
         <ul className="list-disc pl-5 space-y-2">
           <li>
             <strong className="text-gray-900">Email:</strong> Write confidentially to{" "}
-            <a href="mailto:lead@mumbaitechcommunity.in" className="text-black font-semibold underline">
-              lead@mumbaitechcommunity.in
+            <a href="mailto:mumbaitechcommunityy@gmail.com" className="text-black font-semibold underline">
+              mumbaitechcommunityy@gmail.com
             </a>.
           </li>
           <li>

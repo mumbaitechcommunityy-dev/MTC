@@ -35,7 +35,7 @@ export default function PrivacyPage() {
       sections={SECTIONS}
       contactTitle="Privacy & Grievance Officer"
       contactDescription="Exercise your data rights or report a privacy concern. We respond within 7 business days."
-      contactEmail="privacy@mumbaitechcommunity.in"
+      contactEmail="mumbaitechcommunityy@gmail.com"
     >
       <section id="overview" className="scroll-mt-28">
         <h2 className="text-xl font-bold text-gray-900 mb-3">1. Overview &amp; Data Fiduciary</h2>
@@ -152,8 +152,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           To exercise any right or reach our Grievance Officer, write to{" "}
-          <a href="mailto:privacy@mumbaitechcommunity.in" className="text-black font-semibold underline">
-            privacy@mumbaitechcommunity.in
+          <a href="mailto:mumbaitechcommunityy@gmail.com" className="text-black font-semibold underline">
+            mumbaitechcommunityy@gmail.com
           </a>{" "}
           with the subject line &ldquo;Privacy Request — MTC&rdquo;.
         </p>

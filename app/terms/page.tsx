@@ -35,7 +35,7 @@ export default function TermsPage() {
       sections={SECTIONS}
       contactTitle="Legal & Partnership Inquiries"
       contactDescription="Questions about these Terms, brand permissions, or institutional partnerships?"
-      contactEmail="hello@mumbaitechcommunity.in"
+      contactEmail="mumbaitechcommunityy@gmail.com"
     >
       <section id="acceptance" className="scroll-mt-28">
         <h2 className="text-xl font-bold text-gray-900 mb-3">1. Acceptance of Terms</h2>

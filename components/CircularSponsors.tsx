@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
+import PartnerModal from "@/components/PartnerModal";
 
 interface PartnerItem {
   name: string;
@@ -29,6 +31,8 @@ const COLLEGE_PARTNERS: PartnerItem[] = [
 ];
 
 export default function CircularSponsors() {
+  const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+
   const renderRow = (items: PartnerItem[], direction: "left" | "right") => {
     // 6x repetition ensures continuous infinite wrapping on all screen widths
     const repeated = [
@@ -107,13 +111,19 @@ export default function CircularSponsors() {
       </div>
 
       <div className="text-center mt-12 sm:mt-16 px-4 relative z-10">
-        <a
-          href="mailto:sponsor@mumbaitechcommunity.in"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-5 sm:px-6 py-3 rounded-full"
+        <button
+          type="button"
+          onClick={() => setPartnerModalOpen(true)}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-5 sm:px-6 py-3 rounded-full cursor-pointer"
         >
           INTERESTED IN Partnering With Us ? GET IN TOUCH &rarr;
-        </a>
+        </button>
       </div>
+
+      <PartnerModal
+        isOpen={partnerModalOpen}
+        onClose={() => setPartnerModalOpen(false)}
+      />
     </section>
   );
 }
