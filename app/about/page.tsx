@@ -244,7 +244,7 @@ export default function AboutPage() {
                         <Icon size={18} />
                       </div>
                       <div>
-                        <h3 className="font-bold text-base text-black mb-1">
+                        <h3 className="font-sans font-bold text-base text-black mb-1 tracking-normal">
                           {pillar.title}
                         </h3>
                         <p className="text-sm text-gray-600 leading-relaxed">

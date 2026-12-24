@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-// Inline SVG icons (lucide-react v3.x doesn't have social icons)
+// Inline SVG icons (lucide-react doesn't include brand social icons)
 function TwitterIcon({ size = 15 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -26,7 +26,6 @@ function InstagramIcon({ size = 15 }: { size?: number }) {
   );
 }
 
-
 const FOOTER_LINKS = {
   Community: [
     { label: "About MTC", href: "/about" },
@@ -35,6 +34,7 @@ const FOOTER_LINKS = {
   ],
   Company: [
     { label: "Join Us", href: "/join" },
+    { label: "Sponsor Us", href: "mailto:sponsor@mumbaitechcommunity.in" },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -46,26 +46,30 @@ const FOOTER_LINKS = {
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+        {/* Mobile: Brand full-width on top + 3 horizontal link columns below; Desktop: 4 columns in one horizontal row */}
+        <div className="grid grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-8 sm:gap-8 md:gap-12 mb-8 sm:mb-12">
           {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Image
-                src="/official_logo.jpeg"
-                alt="MTC Logo"
-                width={32}
-                height={32}
-                className="w-8 h-8 rounded-full object-cover"
-              />
-              <span className="font-bold text-black text-lg">
-                Mumbai<span className="text-gray-500">Tech</span>
-              </span>
+          <div className="col-span-3 md:col-span-1 flex flex-col sm:flex-row md:flex-col sm:items-center md:items-start justify-between gap-4 pb-6 md:pb-0 border-b border-gray-100 md:border-b-0">
+            <div>
+              <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
+                <Image
+                  src="/official_logo.jpeg"
+                  alt="MTC Logo"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover"
+                />
+                <span className="font-bold text-black text-lg">
+                  Mumbai<span className="text-gray-500">Tech</span>
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm leading-relaxed text-gray-500 max-w-sm">
+                Mumbai&apos;s #1 tech community. Connecting 50,000+ developers, founders, and designers — students to seniors.
+              </p>
             </div>
-            <p className="text-sm mb-6 leading-relaxed text-gray-500">
-              Mumbai&apos;s #1 tech community. Connecting 50,000+ developers, founders, and designers — students to seniors.
-            </p>
-            <div className="flex gap-4">
+
+            <div className="flex gap-3 md:mt-5 shrink-0">
               {[
                 { icon: TwitterIcon, href: "https://x.com/MumbaitechComm", label: "X (Twitter)" },
                 { icon: LinkedinIcon, href: "https://www.linkedin.com/company/mumbai-tech-community/", label: "LinkedIn" },
@@ -85,21 +89,30 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links */}
+          {/* 3 Horizontal Link Columns on ALL screen sizes */}
           {Object.entries(FOOTER_LINKS).map(([section, links]) => (
-            <div key={section}>
-              <h4 className="text-xs font-bold uppercase tracking-widest mb-4 text-black">
+            <div key={section} className="col-span-1 min-w-0">
+              <h4 className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-3 sm:mb-4 text-black">
                 {section}
               </h4>
-              <ul className="space-y-3">
+              <ul className="space-y-2 sm:space-y-3">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm transition-colors text-gray-500 hover:text-black"
-                    >
-                      {link.label}
-                    </Link>
+                    {link.href.startsWith("mailto:") ? (
+                      <a
+                        href={link.href}
+                        className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -107,7 +120,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-xs border-t border-gray-200 text-gray-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 pt-6 sm:pt-8 text-xs border-t border-gray-200 text-gray-500 text-center sm:text-left">
           <span>© 2026 Mumbai Tech Community. Built with ❤️ in Mumbai.</span>
           <span>mumbaitechcommunity.in</span>
         </div>
