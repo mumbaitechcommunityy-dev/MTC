@@ -10,7 +10,7 @@ import { Menu, X } from "lucide-react";
 const LINKS = [
   { href: "/about", id: "about", label: "About MTC" },
   { href: "/#sponsors", id: "sponsors", label: "Partners & Sponsors" },
-  { href: "/#gallery", id: "gallery", label: "MTC Gallery" },
+  { href: "/#gallery", id: "gallery", label: "Explore Events" },
 ];
 
 export default function Navbar() {

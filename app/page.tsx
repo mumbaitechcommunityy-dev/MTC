@@ -66,13 +66,13 @@ export default function HomePage() {
               href="/join"
               className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold text-white bg-black transition-all hover:scale-105 hover:bg-gray-900 shadow-xl"
             >
-              Join Free — No Cost <ArrowRight size={18} />
+              Join Mumbai Tech Community <ArrowRight size={18} />
             </Link>
             <Link
               href="/#gallery"
               className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"
             >
-              MTC Gallery
+              Explore Events
             </Link>
           </div>
         </div>
