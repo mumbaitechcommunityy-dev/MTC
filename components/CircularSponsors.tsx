@@ -111,7 +111,7 @@ export default function CircularSponsors() {
           href="mailto:sponsor@mumbaitechcommunity.in"
           className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-5 sm:px-6 py-3 rounded-full"
         >
-          INTERESTED IN SPONSORING? GET IN TOUCH &rarr;
+          INTERESTED IN Partnering With Us ? GET IN TOUCH &rarr;
         </a>
       </div>
     </section>
