@@ -33,7 +33,7 @@ const FOOTER_LINKS = {
     { label: "MTC Gallery", href: "/#gallery" },
   ],
   Company: [
-    { label: "Join Us", href: "/join" },
+    { label: "Join Us", href: "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2" },
     { label: "Sponsor Us", href: "mailto:mumbaitechcommunityy@gmail.com?subject=Partnership%20Inquiry%20%E2%80%94%20MTC" },
   ],
   Legal: [
@@ -98,9 +98,11 @@ export default function Footer() {
               <ul className="space-y-2 sm:space-y-3">
                 {links.map((link) => (
                   <li key={link.label}>
-                    {link.href.startsWith("mailto:") ? (
+                    {link.href.startsWith("mailto:") || link.href.startsWith("http") ? (
                       <a
                         href={link.href}
+                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
                       >
                         {link.label}

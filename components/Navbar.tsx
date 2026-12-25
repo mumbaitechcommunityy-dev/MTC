@@ -131,12 +131,14 @@ export default function Navbar() {
               priority
             />
           </a>
-          <Link
-            href="/join"
+          <a
+            href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
             className="press-scale inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 bg-black text-white hover:bg-black/90 shadow"
           >
             Join community
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Toggle Button */}
@@ -194,13 +196,15 @@ export default function Navbar() {
                 className="h-7 w-auto object-contain"
               />
             </a>
-            <Link
-              href="/join"
+            <a
+              href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
               className="py-3 rounded-xl font-bold text-center text-sm transition-all bg-black text-white hover:bg-black/90"
               onClick={() => setOpen(false)}
             >
               Join community
-            </Link>
+            </a>
           </div>
         </div>
       )}

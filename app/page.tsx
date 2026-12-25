@@ -62,12 +62,14 @@ export default function HomePage() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-16">
-            <Link
-              href="/join"
+            <a
+              href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold text-white bg-black transition-all hover:scale-105 hover:bg-gray-900 shadow-xl"
             >
               Join Mumbai Tech Community <ArrowRight size={18} />
-            </Link>
+            </a>
             <Link
               href="/#gallery"
               className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"
