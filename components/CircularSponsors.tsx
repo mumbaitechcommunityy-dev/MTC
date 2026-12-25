@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
-import PartnerModal from "@/components/PartnerModal";
 
 interface PartnerItem {
   name: string;
@@ -30,9 +28,10 @@ const COLLEGE_PARTNERS: PartnerItem[] = [
   { name: "Xavier Institute (XIE)", logo: "/partners/xie.webp", badge: true },
 ];
 
-export default function CircularSponsors() {
-  const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+const PARTNER_MAILTO =
+  "mailto:mumbaitechcommunityy@gmail.com?subject=Partnership%20Inquiry%20%E2%80%94%20Mumbai%20Tech%20Community&body=Hi%20MTC%20Team%2C%0A%0AI%27d%20love%20to%20discuss%20partnering%20with%20Mumbai%20Tech%20Community.%0A%0AName%3A%20%0AOrganization%20%2F%20College%3A%20%0APartnership%20Type%3A%20%0ADetails%3A%20";
 
+export default function CircularSponsors() {
   const renderRow = (items: PartnerItem[], direction: "left" | "right") => {
     // 6x repetition ensures continuous infinite wrapping on all screen widths
     const repeated = [
@@ -111,19 +110,13 @@ export default function CircularSponsors() {
       </div>
 
       <div className="text-center mt-12 sm:mt-16 px-4 relative z-10">
-        <button
-          type="button"
-          onClick={() => setPartnerModalOpen(true)}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-5 sm:px-6 py-3 rounded-full cursor-pointer"
+        <a
+          href={PARTNER_MAILTO}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-gray-300 hover:text-white transition-colors uppercase border border-gray-800 hover:border-gray-600 bg-white/5 hover:bg-white/10 px-5 sm:px-6 py-3 rounded-full"
         >
           INTERESTED IN Partnering With Us ? GET IN TOUCH &rarr;
-        </button>
+        </a>
       </div>
-
-      <PartnerModal
-        isOpen={partnerModalOpen}
-        onClose={() => setPartnerModalOpen(false)}
-      />
     </section>
   );
 }
