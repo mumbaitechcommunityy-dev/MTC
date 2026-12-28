@@ -59,9 +59,9 @@ export default function HomePage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
           {/* Keep text compact in the left sky column so the Sea Link & Worli skyline frame cleanly on the right */}
-          <div className="max-w-lg sm:max-w-xl lg:max-w-[600px]">
+          <div className="max-w-lg sm:max-w-xl lg:max-w-[540px] xl:max-w-[600px]">
             {/* Headline */}
-            <h1 className="text-5xl sm:text-6xl lg:text-[4.6rem] xl:text-[5.25rem] font-display text-black leading-[0.95] mb-5 sm:mb-7 tracking-tight">
+            <h1 className="text-5xl sm:text-6xl lg:text-[4.35rem] xl:text-[5.25rem] font-display text-black leading-[0.95] mb-5 sm:mb-7 tracking-tight">
               WHERE MUMBAI&apos;S BUILDERS
               <br />
               LEARN, SHIP &amp; CONNECT

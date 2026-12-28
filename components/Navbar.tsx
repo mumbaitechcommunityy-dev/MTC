@@ -97,7 +97,7 @@ export default function Navbar() {
             priority
           />
           <span
-            className={`font-sans font-bold text-sm sm:text-base leading-none tracking-tight whitespace-nowrap transition-colors ${
+            className={`font-sans font-bold text-xs sm:text-sm xl:text-base leading-none tracking-tight whitespace-nowrap transition-colors ${
               darkGlass ? "text-white" : "text-black"
             }`}
           >
@@ -130,7 +130,7 @@ export default function Navbar() {
                 key={l.label}
                 href={l.href}
                 onClick={(e) => handleHashNav(e, l.id, l.href)}
-                className={`text-xs lg:text-sm font-semibold px-3.5 lg:px-4 py-1.5 rounded-full whitespace-nowrap transition-all ${
+                className={`text-xs xl:text-sm font-semibold px-3 xl:px-4 py-1.5 rounded-full whitespace-nowrap transition-all ${
                   isActive
                     ? darkGlass
                       ? "bg-white/20 text-white shadow-xs"
@@ -152,7 +152,7 @@ export default function Navbar() {
             href="https://www.vybedriven.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className={`press-scale inline-flex items-center justify-center rounded-full px-4 py-2 text-xs lg:text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 ${
+            className={`press-scale inline-flex items-center justify-center rounded-full px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 ${
               darkGlass
                 ? "bg-white/10 text-white border border-white/20 hover:bg-white/20"
                 : "bg-white/65 text-black border border-black/15 hover:bg-white shadow-2xs"
@@ -164,7 +164,7 @@ export default function Navbar() {
             href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
             target="_blank"
             rel="noopener noreferrer"
-            className={`press-scale inline-flex items-center justify-center rounded-full px-4 py-2 text-xs lg:text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 shadow-sm ${
+            className={`press-scale inline-flex items-center justify-center rounded-full px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 shadow-sm ${
               darkGlass
                 ? "bg-white text-black hover:bg-gray-200"
                 : "bg-black text-white hover:bg-gray-900"

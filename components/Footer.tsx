@@ -49,34 +49,35 @@ const FOOTER_LINKS = {
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        <div className="grid grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 sm:gap-8 lg:gap-10 mb-8 sm:mb-12">
-          {/* Brand */}
-          <div className="col-span-3 lg:col-span-1 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start justify-between gap-4 pb-6 lg:pb-0 border-b border-gray-100 lg:border-b-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        {/* 12-column responsive layout: generous Brand (4/12) + 3-col Links (5/12) + Connect (3/12) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 mb-10 sm:mb-12 items-start">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start justify-between gap-5 pb-6 lg:pb-0 border-b border-gray-100 lg:border-b-0">
             <div>
-              <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
+              <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group">
                 <Image
                   src="/official_logo.jpeg"
-                  alt="MTC Logo"
-                  width={32}
-                  height={32}
-                  className="w-8 h-8 rounded-full object-cover"
+                  alt="Mumbai Tech Community Logo"
+                  width={36}
+                  height={36}
+                  className="w-9 h-9 rounded-full object-cover ring-1 ring-gray-200 shrink-0"
                 />
-                <span className="font-sans font-bold text-black text-base sm:text-lg whitespace-nowrap">
+                <span className="font-sans font-bold text-black text-base sm:text-lg tracking-tight leading-snug">
                   Mumbai Tech{" "}
-                  <span className="font-medium text-gray-500">Community</span>
+                  <span className="font-semibold text-gray-500">Community</span>
                 </span>
-              </div>
+              </Link>
               <p className="text-xs sm:text-sm leading-relaxed text-gray-500 max-w-sm">
                 Mumbai&apos;s #1 tech community. Connecting 50,000+ developers, founders, and designers — students to seniors.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 lg:mt-4 shrink-0">
+            <div className="flex items-center gap-2.5 lg:mt-2 shrink-0">
               {[
-                { icon: TwitterIcon, href: "https://x.com/MumbaitechComm", label: "X (Twitter)", external: true },
-                { icon: LinkedinIcon, href: "https://www.linkedin.com/company/mumbai-tech-community/", label: "LinkedIn", external: true },
-                { icon: InstagramIcon, href: "https://www.instagram.com/mumbaitechcommunity/", label: "Instagram", external: true },
+                { icon: TwitterIcon, href: "https://x.com/MumbaitechComm", label: "X (Twitter)" },
+                { icon: LinkedinIcon, href: "https://www.linkedin.com/company/mumbai-tech-community/", label: "LinkedIn" },
+                { icon: InstagramIcon, href: "https://www.instagram.com/mumbaitechcommunity/", label: "Instagram" },
               ].map(({ icon: Icon, href, label }, i) => (
                 <a
                   key={i}
@@ -84,7 +85,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110 bg-gray-50 border border-gray-200 text-gray-500 hover:text-black hover:border-gray-400"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-105 bg-gray-50 border border-gray-200 text-gray-600 hover:text-black hover:border-gray-400"
                 >
                   <Icon size={15} />
                 </a>
@@ -93,63 +94,68 @@ export default function Footer() {
                 href={`mailto:${MTC_EMAIL}`}
                 aria-label={`Email ${MTC_EMAIL}`}
                 title={MTC_EMAIL}
-                className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110 bg-gray-50 border border-gray-200 text-gray-500 hover:text-black hover:border-gray-400"
+                className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:scale-105 bg-gray-50 border border-gray-200 text-gray-600 hover:text-black hover:border-gray-400"
               >
                 <Mail size={15} />
               </a>
             </div>
           </div>
 
-          {/* 3 Horizontal Link Columns on ALL screen sizes */}
-          {Object.entries(FOOTER_LINKS).map(([section, links]) => (
-            <div key={section} className="col-span-1 min-w-0">
-              <h4 className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-3 sm:mb-4 text-black">
-                {section}
-              </h4>
-              <ul className="space-y-2 sm:space-y-3">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    {link.href.startsWith("mailto:") || link.href.startsWith("http") ? (
-                      <a
-                        href={link.href}
-                        target={link.href.startsWith("http") ? "_blank" : undefined}
-                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
-                      >
-                        {link.label}
-                      </a>
-                    ) : (
-                      <Link
-                        href={link.href}
-                        className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
-                      >
-                        {link.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Horizontal 3-Column Links Block on ALL screen sizes (mobile, tablet, laptop, desktop) */}
+          <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-8">
+            {Object.entries(FOOTER_LINKS).map(([section, links]) => (
+              <div key={section} className="min-w-0">
+                <h4 className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-3 sm:mb-4 text-black">
+                  {section}
+                </h4>
+                <ul className="space-y-2.5 sm:space-y-3">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      {link.href.startsWith("mailto:") || link.href.startsWith("http") ? (
+                        <a
+                          href={link.href}
+                          target={link.href.startsWith("http") ? "_blank" : undefined}
+                          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-xs sm:text-sm transition-colors text-gray-500 hover:text-black block leading-snug"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
-          {/* Connect Column */}
-          <div className="col-span-3 lg:col-span-1 pt-4 lg:pt-0 border-t border-gray-100 lg:border-t-0 min-w-0">
-            <h4 className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-2.5 sm:mb-4 text-black">
-              Connect
-            </h4>
-            <p className="text-xs sm:text-sm text-gray-500 leading-relaxed mb-3">
-              Have questions or want to partner?
-            </p>
-            <a
-              href={`mailto:${MTC_EMAIL}?subject=Hello%20Mumbai%20Tech%20Community`}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-black hover:text-gray-600 transition-colors break-all"
-            >
-              <Mail size={15} className="shrink-0 text-gray-500" />
-              <span>{MTC_EMAIL}</span>
-            </a>
+          {/* Connect Card */}
+          <div className="lg:col-span-3 pt-6 lg:pt-0 border-t border-gray-100 lg:border-t-0 min-w-0">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gray-50 border border-gray-200/80">
+              <h4 className="font-sans text-xs font-bold uppercase tracking-widest mb-2 text-black">
+                Connect
+              </h4>
+              <p className="text-xs sm:text-sm text-gray-500 leading-relaxed mb-3.5">
+                Have questions or want to partner?
+              </p>
+              <a
+                href={`mailto:${MTC_EMAIL}?subject=Hello%20Mumbai%20Tech%20Community`}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-gray-200 hover:border-black text-xs font-semibold text-black transition-all shadow-2xs max-w-full"
+              >
+                <Mail size={14} className="shrink-0 text-gray-600" />
+                <span className="truncate">{MTC_EMAIL}</span>
+              </a>
+            </div>
           </div>
         </div>
 
+        {/* Bottom Copyright Row */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 pt-6 sm:pt-8 text-xs border-t border-gray-200 text-gray-500 text-center sm:text-left">
           <span>© 2026 Mumbai Tech Community. Built with ❤️ in Mumbai.</span>
           <span>mumbaitechcommunity.in</span>
