@@ -37,15 +37,15 @@ export default function HomePage() {
     <div className="bg-white">
       {/* ====== HERO / ABOUT MTC ====== */}
       <section id="about" className="relative pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden border-b border-gray-200">
-        {/* Mumbai City Sketch Background with Subtle White Fade */}
+        {/* Mumbai City Background with Subtle Overlay */}
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-90 pointer-events-none"
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-100 pointer-events-none"
           style={{
-            backgroundImage: `url('/hero-mumbai-sketch.webp')`,
-            backgroundPosition: "center 45%",
+            backgroundImage: `url('/hero-mumbai-bg.jpg')`,
+            backgroundPosition: "center 40%",
           }}
         />
-        <div className="absolute inset-0 z-0 bg-linear-to-b from-white/20 via-white/35 to-white pointer-events-none" />
+        <div className="absolute inset-0 z-0 bg-linear-to-b from-white/20 via-white/30 to-white pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           {/* Headline */}
