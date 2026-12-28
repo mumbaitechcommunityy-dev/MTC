@@ -56,7 +56,7 @@ const PILLARS = [
 const HIGHLIGHTS = [
   { value: "50,000+", label: "Community Members" },
   { value: "64+", label: "Events Executed" },
-  { value: "8", label: "Cities Reached" },
+  { value: "10+", label: "Cities Reached" },
   { value: "50+", label: "Partners & Sponsors" },
 ];
 
