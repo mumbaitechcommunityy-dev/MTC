@@ -24,7 +24,11 @@ const SPONSORS: PartnerItem[] = [
 
 // Line 2: College & Campus Club Partners
 const COLLEGE_PARTNERS: PartnerItem[] = [
+  { name: "IIT Bombay", logo: "/partners/iit-bombay.webp", badge: true },
+  { name: "SVKM's NMIMS University", logo: "/partners/nmims.webp", badge: true },
   { name: "DJSCE Mumbai", logo: "/partners/djsce.webp", badge: true },
+  { name: "FR. CRCE Bandra", logo: "/partners/crce-bandra.webp", badge: true },
+  { name: "SIES College", logo: "/partners/sies-asc.webp", badge: true },
   { name: "IIC DJSCE", logo: "/partners/iic-djsce.webp", badge: true },
   { name: "CSI SIESGST", logo: "/partners/csi-siesgst.webp", badge: false },
   { name: "IEEE SLRTCE", logo: "/partners/ieee-slrtce.webp", badge: true },
@@ -64,6 +68,7 @@ export default function CircularSponsors() {
                 alt={index < items.length ? partner.name : ""}
                 width={160}
                 height={64}
+                unoptimized
                 className="max-h-9 sm:max-h-12 max-w-[110px] sm:max-w-[140px] w-auto h-auto object-contain select-none"
                 loading="eager"
               />

@@ -75,16 +75,12 @@ export const TESTIMONIALS = [
 ];
 
 export const GALLERY_PHOTOS = [
-  { id: 1, src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80", alt: "HackMumbai 24H Hackathon Finals" },
-  { id: 2, src: "https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&auto=format&fit=crop&q=80", alt: "AI Builders Keynote Session" },
-  { id: 3, src: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&auto=format&fit=crop&q=80", alt: "Founders Fireside Chat" },
-  { id: 4, src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&auto=format&fit=crop&q=80", alt: "Team Collaboration & Mentoring" },
-  { id: 5, src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&auto=format&fit=crop&q=80", alt: "Tech Architecture Panel" },
-  { id: 6, src: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&auto=format&fit=crop&q=80", alt: "Mumbai Open Source Workshop" },
-  { id: 7, src: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&auto=format&fit=crop&q=80", alt: "Code Sprint & Live Demos" },
-  { id: 8, src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format&fit=crop&q=80", alt: "Project Demo Stage Pitch" },
-  { id: 9, src: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&auto=format&fit=crop&q=80", alt: "Audience at Main Auditorium" },
-  { id: 10, src: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&auto=format&fit=crop&q=80", alt: "Tech Speaker Q&A" },
-  { id: 11, src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&auto=format&fit=crop&q=80", alt: "Product Design Review Session" },
-  { id: 12, src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&auto=format&fit=crop&q=80", alt: "Award Ceremony & Trophies" },
+  { id: 1, src: "/MTC gallery/1792571314963.webp", alt: "Tech Forge Hackathon Team & Winners — TSEC" },
+  { id: 2, src: "/MTC gallery/1792571315335.webp", alt: "Tech Forge Award Ceremony — TSEC" },
+  { id: 3, src: "/MTC gallery/IMG_08741.webp", alt: "Hack On Track Winners — FCRIT Vashi" },
+  { id: 4, src: "/MTC gallery/Ornate Conference Hall and Engaged Audience.webp", alt: "Mumbai Tech Conference — Main Auditorium" },
+  { id: 5, src: "/MTC gallery/stream (5).jpg", alt: "Mumbai Builders Meetup & Networking" },
+  { id: 6, src: "/MTC gallery/stream (6).jpg", alt: "Interactive Tech Q&A Session" },
+  { id: 7, src: "/MTC gallery/WhatsApp Image 2026-10-18 at 11.18.30 AM.webp", alt: "Campus Coding Workshop & Mentors" },
+  { id: 8, src: "/MTC gallery/Young Tech Seminar Audience.webp", alt: "Full-House Developer Seminar" },
 ];
