@@ -28,6 +28,16 @@ export default function GallerySectionGlobe() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  // Close photo modal on Escape key
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedPhoto(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedPhoto]);
+
   // Animate time continuously, but pause if a photo is selected
   useAnimationFrame((t, delta) => {
     if (!selectedPhoto) {
@@ -126,6 +136,7 @@ export default function GallerySectionGlobe() {
                     src={photo.src}
                     alt={photo.alt}
                     fill
+                    unoptimized
                     sizes="(max-width: 640px) 150px, (max-width: 1024px) 180px, 200px"
                     className="object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out"
                   />
@@ -166,6 +177,7 @@ export default function GallerySectionGlobe() {
                   src={selectedPhoto.src}
                   alt={selectedPhoto.alt}
                   fill
+                  unoptimized
                   sizes="100vw"
                   className="object-cover"
                 />

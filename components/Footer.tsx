@@ -62,8 +62,9 @@ export default function Footer() {
                   height={32}
                   className="w-8 h-8 rounded-full object-cover"
                 />
-                <span className="font-bold text-black text-lg">
-                  Mumbai<span className="text-gray-500">Tech</span>
+                <span className="font-sans font-bold text-black text-base sm:text-lg whitespace-nowrap">
+                  Mumbai Tech{" "}
+                  <span className="font-medium text-gray-500">Community</span>
                 </span>
               </div>
               <p className="text-xs sm:text-sm leading-relaxed text-gray-500 max-w-sm">

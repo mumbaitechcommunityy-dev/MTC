@@ -97,24 +97,24 @@ export default function Navbar() {
             priority
           />
           <span
-            className={`font-sans font-bold text-sm sm:text-base leading-none tracking-tight transition-colors ${
+            className={`font-sans font-bold text-sm sm:text-base leading-none tracking-tight whitespace-nowrap transition-colors ${
               darkGlass ? "text-white" : "text-black"
             }`}
           >
-            Mumbai{" "}
+            Mumbai Tech{" "}
             <span
               className={`font-medium transition-colors ${
                 darkGlass ? "text-gray-300" : "text-gray-600"
               }`}
             >
-              Tech
+              Community
             </span>
           </span>
         </Link>
 
         {/* Desktop Links */}
         <div
-          className={`hidden md:flex items-center p-1 rounded-full transition-colors ${
+          className={`hidden lg:flex items-center p-1 rounded-full transition-colors ${
             darkGlass
               ? "bg-white/10 border border-white/10"
               : "bg-black/[0.045] border border-black/[0.05]"
@@ -147,7 +147,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           <a
             href="https://www.vybedriven.in/"
             target="_blank"
@@ -174,10 +174,10 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Toggle Button */}
+        {/* Mobile / Tablet Toggle Button */}
         <button
           type="button"
-          className={`md:hidden p-2 rounded-full transition-colors cursor-pointer ${
+          className={`lg:hidden p-2 rounded-full transition-colors cursor-pointer ${
             darkGlass
               ? "text-white hover:bg-white/10"
               : "text-gray-800 hover:bg-black/5"
@@ -189,10 +189,10 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Glassy Dropdown */}
+      {/* Mobile / Tablet Glassy Dropdown */}
       {open && (
         <div
-          className={`pointer-events-auto md:hidden mt-2 max-w-7xl mx-auto p-4 rounded-2xl flex flex-col gap-2 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 transition-all border ${
+          className={`pointer-events-auto lg:hidden mt-2 max-w-7xl mx-auto p-4 rounded-2xl flex flex-col gap-2 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 transition-all border ${
             darkGlass
               ? "bg-black/85 border-white/15 text-white"
               : "bg-white/85 border-black/10 text-black"
