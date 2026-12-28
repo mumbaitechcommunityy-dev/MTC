@@ -45,7 +45,8 @@ export default function HomePage() {
             backgroundPosition: "center 40%",
           }}
         />
-        <div className="absolute inset-0 z-0 bg-linear-to-b from-white/20 via-white/30 to-white pointer-events-none" />
+        <div className="absolute inset-0 z-0 bg-linear-to-r from-white/85 via-white/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 z-0 bg-linear-to-b from-white/10 via-transparent to-white pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           {/* Headline */}
