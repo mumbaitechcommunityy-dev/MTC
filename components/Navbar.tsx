@@ -77,7 +77,7 @@ export default function Navbar() {
                 applyScrolledStyle ? "text-gray-500" : "text-white/80"
               }`}
             >
-              Tech
+              Tech Community
             </span>
           </span>
         </Link>
