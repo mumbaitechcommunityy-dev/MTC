@@ -60,7 +60,7 @@ export default function CircularSponsors() {
           {repeated.map((partner, index) => (
             <div
               key={`${partner.name}-${index}`}
-              className={`partner-logo ${partner.badge ? "partner-badge-card" : ""}`}
+              className="partner-logo"
               aria-hidden={index >= items.length}
             >
               <Image
