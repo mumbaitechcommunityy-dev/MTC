@@ -10,7 +10,6 @@ interface PartnerItem {
 
 // Line 1: Corporate & Industry Sponsors
 const SPONSORS: PartnerItem[] = [
-  { name: "Unstop", logo: "/partners/unstop.svg", badge: true },
   { name: "Google Developers", logo: "/partners/google-developers.webp", badge: true },
   { name: "Cisco", logo: "/partners/cisco.webp", badge: false },
   { name: "Pizza Hut", logo: "/partners/pizza-hut.webp", badge: false },
@@ -88,25 +87,8 @@ export default function CircularSponsors() {
 
       {/* Two Opposite-Moving Marquee Lines */}
       <div className="w-full space-y-8 relative z-10 my-4">
-        {/* Line 1: Sponsors (Company Logos -> Moving Right) */}
-        <div>
-          <div className="max-w-7xl mx-auto px-6 mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-gray-500">
-              Industry Sponsors &amp; Tech Giants
-            </span>
-          </div>
-          {renderRow(SPONSORS, "right")}
-        </div>
-
-        {/* Line 2: Partners (College and College Club Logos -> Moving Left) */}
-        <div>
-          <div className="max-w-7xl mx-auto px-6 mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-gray-500">
-              College &amp; Campus Club Partners
-            </span>
-          </div>
-          {renderRow(COLLEGE_PARTNERS, "left")}
-        </div>
+        {renderRow(SPONSORS, "right")}
+        {renderRow(COLLEGE_PARTNERS, "left")}
       </div>
 
       <div className="text-center mt-12 sm:mt-16 px-4 relative z-10">

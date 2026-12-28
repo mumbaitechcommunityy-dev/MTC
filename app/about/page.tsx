@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
   Sparkles,
   Users,
   Code2,
@@ -15,9 +14,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "About MTC & Vybe Driven — Mumbai Tech Community",
+  title: "About MTC — Mumbai Tech Community",
   description:
-    "Learn about Mumbai Tech Community (MTC) and Vybe Driven — who we are, what we do across meetups, hackathons, conferences, and investor mixers, and how this platform powers Mumbai's tech ecosystem.",
+    "Learn about Mumbai Tech Community (MTC) — who we are, what we do across meetups, hackathons, conferences, and investor mixers, and how this platform powers Mumbai's tech ecosystem.",
 };
 
 const PILLARS = [
@@ -49,7 +48,7 @@ const PILLARS = [
     icon: Building2,
     title: "College & Industry Partnerships",
     description:
-      "Bridging premier Mumbai engineering campuses (DJSCE, TSEC, TCET, XIE, SIESGST) with global tech leaders and platforms like Google Developers, Cisco, Unstop, and n8n.",
+      "Bridging premier Mumbai engineering campuses (DJSCE, TSEC, TCET, XIE, SIESGST) with global tech leaders and platforms like Google Developers, Cisco, and n8n.",
   },
 ];
 
@@ -74,14 +73,14 @@ export default function AboutPage() {
           </Link>
         </div>
 
-        {/* Main Two-Column Split: Left = MTC & Vybe Driven Logos, Right = Full Information */}
+        {/* Main Two-Column Split: Left = MTC Logo & Stats, Right = Full Information */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* LEFT COLUMN: MTC & Vybe Driven Brand Showcase */}
+          {/* LEFT COLUMN: MTC Brand Showcase */}
           <aside className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-semibold mb-6">
                 <Sparkles size={13} className="text-black" />
-                <span>Ecosystem Alliance</span>
+                <span>Mumbai&apos;s Tech Hub</span>
               </div>
 
               {/* MTC Logo Card */}
@@ -109,47 +108,6 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Partnership Divider */}
-              <div className="flex items-center justify-center gap-3 my-3">
-                <div className="h-px flex-1 bg-gray-200" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400 px-2">
-                  Powered With
-                </span>
-                <div className="h-px flex-1 bg-gray-200" />
-              </div>
-
-              {/* Vybe Driven Logo Card (Framed on Black) */}
-              <a
-                href="https://www.vybedriven.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block p-5 sm:p-6 rounded-2xl bg-black border border-gray-800 hover:border-gray-600 shadow-md transition-all hover:-translate-y-0.5"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
-                    Official Partner
-                  </span>
-                  <ExternalLink
-                    size={14}
-                    className="text-gray-400 group-hover:text-white transition-colors"
-                  />
-                </div>
-                <div className="flex items-center justify-center py-2">
-                  <Image
-                    src="/vybe-driven-logo.webp"
-                    alt="Vybe Driven Logo"
-                    width={220}
-                    height={78}
-                    className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                    priority
-                  />
-                </div>
-                <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400 group-hover:text-white transition-colors">
-                  <span>vybedriven.in</span>
-                  <span className="font-semibold">Visit Platform →</span>
-                </div>
-              </a>
-
               {/* Quick Stats Grid */}
               <div className="grid grid-cols-2 gap-3 mt-6">
                 {HIGHLIGHTS.map((stat) => (
@@ -169,7 +127,7 @@ export default function AboutPage() {
             </div>
           </aside>
 
-          {/* RIGHT COLUMN: Complete Information on MTC, Vybe Driven & What We Do */}
+          {/* RIGHT COLUMN: Complete Information on MTC & What We Do */}
           <div className="lg:col-span-7 space-y-6 sm:space-y-8">
             {/* Hero Intro */}
             <section className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-10 shadow-xs">
@@ -189,37 +147,6 @@ export default function AboutPage() {
                 <p>
                   Born out of a mission to replace passive networking with real execution, MTC creates high-trust rooms where college freshers learn directly from senior engineers, early-stage founders demo live products to angels, and engineering teams collaborate across boundaries.
                 </p>
-              </div>
-            </section>
-
-            {/* About Vybe Driven */}
-            <section className="bg-black text-white rounded-3xl p-6 sm:p-10 shadow-lg relative overflow-hidden">
-              <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-emerald-500/15 blur-3xl" />
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold rounded-full text-emerald-400 mb-4">
-                  <Sparkles size={13} /> MTC × Vybe Driven
-                </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">
-                  ABOUT VYBE DRIVEN
-                </h2>
-                <div className="space-y-3 text-gray-300 text-[15px] sm:text-base leading-relaxed">
-                  <p>
-                    <strong className="text-white">Vybe Driven</strong> is our ecosystem partner powering next-generation event discovery, immersive tech experiences, and community-driven culture.
-                  </p>
-                  <p>
-                    Together, MTC and Vybe Driven bring seamless experience design, vibrant community engagement, and high-energy execution to developer meetups, hackathons, campus festivals, and flagship tech gatherings.
-                  </p>
-                </div>
-                <div className="mt-6">
-                  <a
-                    href="https://www.vybedriven.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-xs sm:text-sm font-bold hover:bg-gray-200 transition-all"
-                  >
-                    Explore Vybe Driven <ExternalLink size={14} />
-                  </a>
-                </div>
               </div>
             </section>
 

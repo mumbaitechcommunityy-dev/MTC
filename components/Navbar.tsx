@@ -119,17 +119,9 @@ export default function Navbar() {
             href="https://www.vybedriven.in/"
             target="_blank"
             rel="noopener noreferrer"
-            className="press-scale inline-flex items-center justify-center rounded-full bg-black border border-white/20 px-3.5 py-1.5 shadow-sm transition-all hover:bg-black/90 hover:border-white/40 hover:-translate-y-0.5 group"
-            aria-label="Vybe Driven"
+            className="press-scale inline-flex items-center justify-center rounded-full bg-black border border-white/20 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black/90 hover:border-white/40 hover:-translate-y-0.5 whitespace-nowrap"
           >
-            <Image
-              src="/vybe-driven-logo.webp"
-              alt="Vybe Driven"
-              width={98}
-              height={35}
-              className="h-6 w-auto object-contain transition-transform group-hover:scale-105"
-              priority
-            />
+            Explore Events
           </a>
           <a
             href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
@@ -184,17 +176,10 @@ export default function Navbar() {
               href="https://www.vybedriven.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 rounded-xl flex items-center justify-center bg-black border border-white/20 shadow-sm"
+              className="py-3 rounded-xl font-bold text-center text-sm transition-all bg-gray-100 text-black hover:bg-gray-200 border border-gray-200"
               onClick={() => setOpen(false)}
-              aria-label="Vybe Driven"
             >
-              <Image
-                src="/vybe-driven-logo.webp"
-                alt="Vybe Driven"
-                width={112}
-                height={40}
-                className="h-7 w-auto object-contain"
-              />
+              Explore Events
             </a>
             <a
               href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"

@@ -93,7 +93,7 @@ export default function TermsPage() {
       <section id="third-party" className="scroll-mt-28">
         <h2 className="text-xl font-bold text-gray-900 mb-3">6. Third-Party Links &amp; External Services</h2>
         <p>
-          Our website contains links to external partner and sponsor platforms (such as Vybe Driven and partner portals). MTC does not control, endorse, or assume liability for the availability, accuracy, or practices of external websites. Accessing third-party services is at your own discretion and subject to their respective terms.
+          Our website contains links to external partner and sponsor platforms. MTC does not control, endorse, or assume liability for the availability, accuracy, or practices of external websites. Accessing third-party services is at your own discretion and subject to their respective terms.
         </p>
       </section>
 

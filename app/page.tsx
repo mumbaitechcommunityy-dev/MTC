@@ -6,7 +6,6 @@ import StatsBar from "@/components/StatsBar";
 import CircularSponsors from "@/components/CircularSponsors";
 import Testimonials from "@/components/Testimonials";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
 // Dynamic import with ssr: false prevents any client/server floating math hydration mismatch
 const GallerySectionGlobe = dynamic(
@@ -70,12 +69,14 @@ export default function HomePage() {
             >
               Join Mumbai Tech Community <ArrowRight size={18} />
             </a>
-            <Link
-              href="/#gallery"
+            <a
+              href="https://www.vybedriven.in/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold transition-all hover:scale-105 bg-white border-2 border-gray-200 text-black hover:border-gray-300"
             >
               Explore Events
-            </Link>
+            </a>
           </div>
         </div>
       </section>
