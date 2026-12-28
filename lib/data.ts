@@ -3,7 +3,7 @@
 export const STATS = [
   { label: "Members", value: 50000, suffix: "+" },
   { label: "Events Run", value: 64, suffix: "+" },
-  { label: "Cities Reached", value: 8, suffix: "" },
+  { label: "Cities Reached", value: 10, suffix: "+" },
   { label: "Partners & Sponsors", value: 50, suffix: "+" },
 ];
 
