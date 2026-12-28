@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { Mail } from "lucide-react";
+
+const MTC_EMAIL = "mumbaitechcommunityy@gmail.com";
 
 // Inline SVG icons (lucide-react doesn't include brand social icons)
 function TwitterIcon({ size = 15 }: { size?: number }) {
@@ -34,7 +37,7 @@ const FOOTER_LINKS = {
   ],
   Company: [
     { label: "Join Us", href: "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2" },
-    { label: "Sponsor Us", href: "mailto:mumbaitechcommunityy@gmail.com?subject=Partnership%20Inquiry%20%E2%80%94%20MTC" },
+    { label: "Sponsor Us", href: `mailto:${MTC_EMAIL}?subject=Partnership%20Inquiry%20%E2%80%94%20MTC` },
   ],
   Legal: [
     { label: "Privacy Policy", href: "/privacy" },
@@ -47,10 +50,9 @@ export default function Footer() {
   return (
     <footer className="bg-white border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-        {/* Mobile: Brand full-width on top + 3 horizontal link columns below; Desktop: 4 columns in one horizontal row */}
-        <div className="grid grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-8 sm:gap-8 md:gap-12 mb-8 sm:mb-12">
+        <div className="grid grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-8 sm:gap-8 lg:gap-10 mb-8 sm:mb-12">
           {/* Brand */}
-          <div className="col-span-3 md:col-span-1 flex flex-col sm:flex-row md:flex-col sm:items-center md:items-start justify-between gap-4 pb-6 md:pb-0 border-b border-gray-100 md:border-b-0">
+          <div className="col-span-3 lg:col-span-1 flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-start justify-between gap-4 pb-6 lg:pb-0 border-b border-gray-100 lg:border-b-0">
             <div>
               <div className="flex items-center gap-2 mb-2.5 sm:mb-3">
                 <Image
@@ -61,7 +63,7 @@ export default function Footer() {
                   className="w-8 h-8 rounded-full object-cover"
                 />
                 <span className="font-bold text-black text-lg">
-                  Mumbai<span className="text-gray-500"> Tech Community</span>
+                  Mumbai<span className="text-gray-500">Tech</span>
                 </span>
               </div>
               <p className="text-xs sm:text-sm leading-relaxed text-gray-500 max-w-sm">
@@ -69,11 +71,11 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="flex gap-3 md:mt-5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2.5 lg:mt-4 shrink-0">
               {[
-                { icon: TwitterIcon, href: "https://x.com/MumbaitechComm", label: "X (Twitter)" },
-                { icon: LinkedinIcon, href: "https://www.linkedin.com/company/mumbai-tech-community/", label: "LinkedIn" },
-                { icon: InstagramIcon, href: "https://www.instagram.com/mumbaitechcommunity/", label: "Instagram" },
+                { icon: TwitterIcon, href: "https://x.com/MumbaitechComm", label: "X (Twitter)", external: true },
+                { icon: LinkedinIcon, href: "https://www.linkedin.com/company/mumbai-tech-community/", label: "LinkedIn", external: true },
+                { icon: InstagramIcon, href: "https://www.instagram.com/mumbaitechcommunity/", label: "Instagram", external: true },
               ].map(({ icon: Icon, href, label }, i) => (
                 <a
                   key={i}
@@ -86,6 +88,14 @@ export default function Footer() {
                   <Icon size={15} />
                 </a>
               ))}
+              <a
+                href={`mailto:${MTC_EMAIL}`}
+                aria-label={`Email ${MTC_EMAIL}`}
+                title={MTC_EMAIL}
+                className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:scale-110 bg-gray-50 border border-gray-200 text-gray-500 hover:text-black hover:border-gray-400"
+              >
+                <Mail size={15} />
+              </a>
             </div>
           </div>
 
@@ -120,6 +130,23 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+
+          {/* Connect Column */}
+          <div className="col-span-3 lg:col-span-1 pt-4 lg:pt-0 border-t border-gray-100 lg:border-t-0 min-w-0">
+            <h4 className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-2.5 sm:mb-4 text-black">
+              Connect
+            </h4>
+            <p className="text-xs sm:text-sm text-gray-500 leading-relaxed mb-3">
+              Have questions or want to partner?
+            </p>
+            <a
+              href={`mailto:${MTC_EMAIL}?subject=Hello%20Mumbai%20Tech%20Community`}
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-black hover:text-gray-600 transition-colors break-all"
+            >
+              <Mail size={15} className="shrink-0 text-gray-500" />
+              <span>{MTC_EMAIL}</span>
+            </a>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 pt-6 sm:pt-8 text-xs border-t border-gray-200 text-gray-500 text-center sm:text-left">
