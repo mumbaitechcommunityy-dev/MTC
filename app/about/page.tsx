@@ -48,7 +48,7 @@ const PILLARS = [
     icon: Building2,
     title: "College & Industry Partnerships",
     description:
-      "Bridging premier Mumbai engineering campuses (DJSCE, TSEC, TCET, XIE) with global tech leaders and platforms like Google Developers, Cisco, and n8n.",
+      "Bridging premier Mumbai engineering campuses (DJSCE, TSEC, TCET, XIE, SIESGST) with global tech leaders and platforms like Google Developers, Cisco, and n8n.",
   },
 ];
 

@@ -11,11 +11,11 @@ interface PartnerItem {
 // Line 1: Corporate & Industry Sponsors
 const SPONSORS: PartnerItem[] = [
   { name: "Google Developers", logo: "/partners/google-developers.webp", badge: true },
-  { name: "Cisco", logo: "/partners/cisco.webp", badge: false },
-  { name: "Pizza Hut", logo: "/partners/pizza-hut.webp", badge: false },
+  { name: "Cisco", logo: "/partners/cisco.webp", badge: true },
+  { name: "Pizza Hut", logo: "/partners/pizza-hut.webp", badge: true },
   { name: "n8n", logo: "/partners/n8n.webp", badge: false },
   { name: "NIIT Foundation", logo: "/partners/niit-foundation.webp", badge: true },
-  { name: "Icy Pluto", logo: "/partners/icypluto.webp", badge: false },
+  { name: "Icy Pluto", logo: "/partners/icypluto.webp", badge: true },
 ];
 
 // Line 2: College & Campus Club Partners
@@ -56,7 +56,7 @@ export default function CircularSponsors() {
                 alt={index < items.length ? partner.name : ""}
                 width={160}
                 height={64}
-                className="max-h-12 max-w-[140px] w-auto h-auto object-contain select-none"
+                className="max-h-9 sm:max-h-12 max-w-[110px] sm:max-w-[140px] w-auto h-auto object-contain select-none"
                 loading="eager"
               />
             </div>
