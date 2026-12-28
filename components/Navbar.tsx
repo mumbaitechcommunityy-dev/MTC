@@ -10,7 +10,7 @@ import { Menu, X } from "lucide-react";
 const LINKS = [
   { href: "/about", id: "about", label: "About MTC" },
   { href: "/#sponsors", id: "sponsors", label: "Partners & Sponsors" },
-  { href: "/#gallery", id: "gallery", label: "Explore Events" },
+  { href: "/#gallery", id: "gallery", label: "Events Gallery" },
 ];
 
 export default function Navbar() {
@@ -115,13 +115,14 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
-          <Link
-            href="/#gallery"
-            onClick={() => setActiveSection("gallery")}
+          <a
+            href="https://www.vybedriven.in/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="press-scale inline-flex items-center justify-center rounded-full bg-black border border-white/20 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black/90 hover:border-white/40 hover:-translate-y-0.5 whitespace-nowrap"
           >
-            Events Gallery
-          </Link>
+            Explore Events
+          </a>
           <a
             href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
             target="_blank"
@@ -171,16 +172,15 @@ export default function Navbar() {
           })}
 
           <div className="flex flex-col gap-3 mt-2 pt-4 border-t border-gray-100">
-            <Link
-              href="/#gallery"
+            <a
+              href="https://www.vybedriven.in/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="py-3 rounded-xl font-bold text-center text-sm transition-all bg-gray-100 text-black hover:bg-gray-200 border border-gray-200"
-              onClick={() => {
-                setActiveSection("gallery");
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
             >
-              Events Gallery
-            </Link>
+              Explore Events
+            </a>
             <a
               href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
               target="_blank"
