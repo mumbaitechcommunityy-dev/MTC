@@ -14,18 +14,15 @@ const LINKS = [
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("about");
   const pathname = usePathname();
 
   const isHome = pathname === "/";
-  const applyScrolledStyle = isHome ? scrolled : true;
+  const applyScrolledStyle = true;
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-
       if (window.location.pathname === "/") {
         const offset = 140;
         const galleryEl = document.getElementById("gallery");
