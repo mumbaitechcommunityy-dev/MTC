@@ -12,7 +12,7 @@ interface PartnerItem {
 const SPONSORS: PartnerItem[] = [
   { name: "Google Developers", logo: "/partners/google-developers.webp", badge: true },
   { name: "Cisco", logo: "/partners/cisco.webp", badge: true },
-  { name: "Pizza Hut", logo: "/partners/pizza-hut.webp", badge: true },
+  { name: "Pizza Hut", logo: "/partners/pizza-hut.webp", badge: false },
   { name: "n8n", logo: "/partners/n8n.webp", badge: false },
   { name: "NIIT Foundation", logo: "/partners/niit-foundation.webp", badge: true },
   { name: "Icy Pluto", logo: "/partners/icypluto.webp", badge: true },
@@ -24,7 +24,7 @@ const SPONSORS: PartnerItem[] = [
 
 // Line 2: College & Campus Club Partners
 const COLLEGE_PARTNERS: PartnerItem[] = [
-  { name: "IIT Bombay", logo: "/partners/iit-bombay.webp", badge: true },
+  { name: "IIT Bombay", logo: "/partners/iit-bombay.webp", badge: false },
   { name: "SVKM's NMIMS University", logo: "/partners/nmims.webp", badge: true },
   { name: "DJSCE Mumbai", logo: "/partners/djsce.webp", badge: true },
   { name: "FR. CRCE Bandra", logo: "/partners/crce-bandra.webp", badge: true },
@@ -35,7 +35,7 @@ const COLLEGE_PARTNERS: PartnerItem[] = [
   { name: "FCRIT Vashi", logo: "/partners/fcrit.webp", badge: true },
   { name: "Thadomal Shahani (TSEC)", logo: "/partners/thadomal-tsec.webp", badge: true },
   { name: "Thakur College (TCET)", logo: "/partners/thakur-tsec.webp", badge: true },
-  { name: "Xavier Institute (XIE)", logo: "/partners/xie.webp", badge: true },
+  { name: "Xavier Institute (XIE)", logo: "/partners/xie.webp", badge: false },
 ];
 
 const PARTNER_MAILTO =
@@ -60,7 +60,7 @@ export default function CircularSponsors() {
           {repeated.map((partner, index) => (
             <div
               key={`${partner.name}-${index}`}
-              className="partner-logo"
+              className={`partner-logo ${partner.badge ? "partner-badge-card" : ""}`}
               aria-hidden={index >= items.length}
             >
               <Image
@@ -69,7 +69,7 @@ export default function CircularSponsors() {
                 width={160}
                 height={64}
                 unoptimized
-                className="max-h-9 sm:max-h-12 max-w-[110px] sm:max-w-[140px] w-auto h-auto object-contain select-none"
+                className="max-h-9 sm:max-h-12 max-w-27.5 sm:max-w-35 w-auto h-auto object-contain select-none"
                 loading="eager"
               />
             </div>
