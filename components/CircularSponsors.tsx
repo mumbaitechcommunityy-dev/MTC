@@ -21,7 +21,6 @@ const SPONSORS: PartnerItem[] = [
 // Line 2: College & Campus Club Partners
 const COLLEGE_PARTNERS: PartnerItem[] = [
   { name: "DJSCE Mumbai", logo: "/partners/djsce.webp", badge: true },
-  { name: "CSI SIESGST", logo: "/partners/csi-siesgst.webp", badge: true },
   { name: "Thadomal Shahani (TSEC)", logo: "/partners/thadomal-tsec.webp", badge: true },
   { name: "Thakur College (TCET)", logo: "/partners/thakur-tsec.webp", badge: true },
   { name: "Xavier Institute (XIE)", logo: "/partners/xie.webp", badge: true },
