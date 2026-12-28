@@ -45,8 +45,7 @@ export default function GallerySectionGlobe() {
 
   return (
     <section
-      id="gallery"
-      className="relative w-full h-[680px] sm:h-[780px] md:h-[880px] bg-black overflow-hidden flex items-center justify-center scroll-mt-16"
+      className="relative w-full h-[680px] sm:h-[780px] md:h-[880px] bg-black overflow-hidden flex items-center justify-center"
     >
       {/* Background styling for the dark gallery look */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-gray-950 via-black to-black opacity-95" />
