@@ -46,15 +46,15 @@ export default function GallerySectionGlobe() {
   return (
     <section
       id="gallery"
-      className="relative w-full h-[720px] sm:h-[820px] md:h-[920px] bg-black overflow-hidden flex flex-col scroll-mt-16"
+      className="relative w-full h-[680px] sm:h-[780px] md:h-[880px] bg-black overflow-hidden flex items-center justify-center scroll-mt-16"
     >
       {/* Background styling for the dark gallery look */}
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-gray-950 via-black to-black opacity-95" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-neon/[0.04] blur-3xl rounded-full" />
       
-      {/* Dedicated Header above the 3D ribbon so it never overlaps photos */}
-      <div className="relative z-20 w-full pt-10 sm:pt-12 md:pt-14 pb-2 text-center px-4 pointer-events-none shrink-0">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-white mb-1.5 sm:mb-2 tracking-tight">
+      {/* Title overlay shifted higher so it sits cleanly above the ribbon */}
+      <div className="absolute top-4 sm:top-5 md:top-6 left-0 w-full z-20 text-center px-4 pointer-events-none">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-white mb-1 sm:mb-1.5 tracking-tight">
           THE MTC <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon via-white to-gray-500">GALLERY</span>
         </h2>
         <p className="text-gray-400 text-xs sm:text-sm tracking-widest uppercase font-bold">
@@ -65,7 +65,7 @@ export default function GallerySectionGlobe() {
       {/* Container for the 3D ribbon */}
       <div 
         ref={containerRef} 
-        className="relative z-10 w-full max-w-7xl mx-auto flex-1 flex items-center justify-center"
+        className="relative z-10 w-full max-w-7xl mx-auto h-full flex items-center justify-center"
         style={{ perspective: isMobile ? "850px" : "1200px" }}
       >
         {photos.map((photo, i) => {
@@ -81,12 +81,12 @@ export default function GallerySectionGlobe() {
 
           // Parametric equations for the awareness ribbon
           const x = A * (t * t * t - 12 * t);
-          // Balanced vertical arch centered cleanly below the header
-          const y = (-520 / (1 + 0.2 * t * t) + 330) * yMultiplier; 
+          // Shifted down to avoid overlapping the title
+          const y = (-600 / (1 + 0.2 * t * t) + 380) * yMultiplier; 
           const z = t * zMultiplier; // Depth to allow overlapping without z-fighting
 
           // Calculate derivatives to find the tangent angle along the ribbon
-          const dy = ((208 * t) / Math.pow(1 + 0.2 * t * t, 2)) * yMultiplier;
+          const dy = ((240 * t) / Math.pow(1 + 0.2 * t * t, 2)) * yMultiplier;
           const dx = A * (3 * t * t - 12);
           let angle = Math.atan2(dy, dx) * (180 / Math.PI);
           
