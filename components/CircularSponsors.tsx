@@ -8,7 +8,7 @@ interface PartnerItem {
   badge: boolean;
 }
 
-// Line 1: Corporate & Industry Sponsors
+// Line 1: Corporate, Tech & Ecosystem Sponsors
 const SPONSORS: PartnerItem[] = [
   { name: "Google Developers", logo: "/partners/google-developers.webp", badge: true },
   { name: "Cisco", logo: "/partners/cisco.webp", badge: true },
@@ -16,11 +16,19 @@ const SPONSORS: PartnerItem[] = [
   { name: "n8n", logo: "/partners/n8n.webp", badge: false },
   { name: "NIIT Foundation", logo: "/partners/niit-foundation.webp", badge: true },
   { name: "Icy Pluto", logo: "/partners/icypluto.webp", badge: true },
+  { name: "Infraon", logo: "/partners/infraon.webp", badge: true },
+  { name: "IET", logo: "/partners/iet.webp", badge: true },
+  { name: "DevSphere India", logo: "/partners/devsphere-india.webp", badge: false },
+  { name: "Institution's Innovation Council", logo: "/partners/iic.webp", badge: true },
 ];
 
 // Line 2: College & Campus Club Partners
 const COLLEGE_PARTNERS: PartnerItem[] = [
   { name: "DJSCE Mumbai", logo: "/partners/djsce.webp", badge: true },
+  { name: "IIC DJSCE", logo: "/partners/iic-djsce.webp", badge: true },
+  { name: "CSI SIESGST", logo: "/partners/csi-siesgst.webp", badge: false },
+  { name: "IEEE SLRTCE", logo: "/partners/ieee-slrtce.webp", badge: true },
+  { name: "FCRIT Vashi", logo: "/partners/fcrit.webp", badge: true },
   { name: "Thadomal Shahani (TSEC)", logo: "/partners/thadomal-tsec.webp", badge: true },
   { name: "Thakur College (TCET)", logo: "/partners/thakur-tsec.webp", badge: true },
   { name: "Xavier Institute (XIE)", logo: "/partners/xie.webp", badge: true },
