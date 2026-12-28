@@ -85,7 +85,7 @@ export default function CircularSponsors() {
       {/* Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center relative z-10 mb-10 sm:mb-12">
         <div className="text-xs font-bold uppercase tracking-widest mb-3 sm:mb-4 text-gray-500">
-          OUR PARTNERS
+        PARTNERS
         </div>
         <h2 className="text-4xl sm:text-5xl md:text-6xl font-display mb-3 sm:mb-4">
           TRUSTED BY AMAZING PARTNERS
