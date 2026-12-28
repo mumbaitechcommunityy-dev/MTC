@@ -115,14 +115,13 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
-          <a
-            href="https://www.vybedriven.in/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/#gallery"
+            onClick={() => setActiveSection("gallery")}
             className="press-scale inline-flex items-center justify-center rounded-full bg-black border border-white/20 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-black/90 hover:border-white/40 hover:-translate-y-0.5 whitespace-nowrap"
           >
-            Explore Events
-          </a>
+            Events Gallery
+          </Link>
           <a
             href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
             target="_blank"
@@ -172,15 +171,16 @@ export default function Navbar() {
           })}
 
           <div className="flex flex-col gap-3 mt-2 pt-4 border-t border-gray-100">
-            <a
-              href="https://www.vybedriven.in/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/#gallery"
               className="py-3 rounded-xl font-bold text-center text-sm transition-all bg-gray-100 text-black hover:bg-gray-200 border border-gray-200"
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setActiveSection("gallery");
+                setOpen(false);
+              }}
             >
-              Explore Events
-            </a>
+              Events Gallery
+            </Link>
             <a
               href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
               target="_blank"
