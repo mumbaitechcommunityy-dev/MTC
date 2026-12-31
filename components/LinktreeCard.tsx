@@ -83,9 +83,9 @@ const LINK_ITEMS: LinkItem[] = [
     icon: <LinkedinIcon size={18} />,
   },
   {
-    title: "Partner & Sponsor With Us",
+    title: "Contact Us",
     subtitle: MTC_EMAIL,
-    href: `mailto:${MTC_EMAIL}?subject=Partnership%20Inquiry%20%E2%80%94%20Mumbai%20Tech%20Community`,
+    href: `mailto:${MTC_EMAIL}?subject=Enquiry%20%E2%80%94%20Mumbai%20Tech%20Community`,
     external: true,
     icon: <Mail size={20} />,
   },
