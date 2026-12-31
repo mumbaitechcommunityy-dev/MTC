@@ -6,6 +6,7 @@ import StatsBar from "@/components/StatsBar";
 import CircularSponsors from "@/components/CircularSponsors";
 import Testimonials from "@/components/Testimonials";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 // Dynamic import with ssr: false prevents floating ribbon hydration mismatch,
 // while the fixed-height loading fallback keeps #gallery anchored in DOM immediately.
@@ -74,14 +75,12 @@ export default function HomePage() {
 
             {/* CTAs */}
             <div className="flex flex-wrap gap-3 sm:gap-4">
-              <a
-                href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/links"
                 className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold text-white bg-black transition-all hover:scale-105 hover:bg-gray-900 shadow-xl"
               >
                 Join Mumbai Tech Community <ArrowRight size={18} />
-              </a>
+              </Link>
               <a
                 href="https://www.vybedriven.in/"
                 target="_blank"

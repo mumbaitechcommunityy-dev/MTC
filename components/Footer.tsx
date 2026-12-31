@@ -36,7 +36,7 @@ const FOOTER_LINKS = {
     { label: "MTC Gallery", href: "/#gallery" },
   ],
   Company: [
-    { label: "Join Us", href: "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2" },
+    { label: "Join Us", href: "/links" },
     { label: "Sponsor Us", href: `mailto:${MTC_EMAIL}?subject=Partnership%20Inquiry%20%E2%80%94%20MTC` },
   ],
   Legal: [

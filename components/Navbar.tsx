@@ -160,10 +160,8 @@ export default function Navbar() {
           >
             Explore Events
           </a>
-          <a
-            href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/links"
             className={`press-scale inline-flex items-center justify-center rounded-full px-3.5 xl:px-4 py-2 text-xs xl:text-sm font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5 shadow-sm ${
               darkGlass
                 ? "bg-white text-black hover:bg-gray-200"
@@ -171,7 +169,7 @@ export default function Navbar() {
             }`}
           >
             Join community
-          </a>
+          </Link>
         </div>
 
         {/* Mobile / Tablet Toggle Button */}
@@ -241,10 +239,8 @@ export default function Navbar() {
             >
               Explore Events
             </a>
-            <a
-              href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/links"
               className={`py-2.5 rounded-xl font-bold text-center text-sm transition-all ${
                 darkGlass
                   ? "bg-white text-black hover:bg-gray-200"
@@ -253,7 +249,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
             >
               Join community
-            </a>
+            </Link>
           </div>
         </div>
       )}

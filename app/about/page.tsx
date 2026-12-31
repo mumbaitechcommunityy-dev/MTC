@@ -224,14 +224,12 @@ export default function AboutPage() {
 
               {/* Bottom CTA Row */}
               <div className="mt-8 pt-6 border-t border-gray-100 flex flex-wrap gap-3">
-                <a
-                  href="https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/links"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white text-sm font-bold hover:bg-gray-800 transition-all shadow-sm"
                 >
                   Join Community <ArrowRight size={16} />
-                </a>
+                </Link>
                 <a
                   href="mailto:mumbaitechcommunityy@gmail.com?subject=Partnership%20Inquiry%20%E2%80%94%20MTC"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gray-200 text-black text-sm font-bold hover:border-gray-400 transition-all"
