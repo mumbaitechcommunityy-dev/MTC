@@ -165,10 +165,6 @@ export default function LinktreeCard() {
             Mumbai Tech Community
           </h1>
 
-          <p className="text-sm text-[#4a4843] max-w-md mt-2 leading-relaxed">
-            Mumbai&apos;s builder-first community connecting 50,000+ developers, designers, students, founders &amp; investors.
-          </p>
-
           {/* Social Icon Row */}
           <div className="flex items-center justify-center gap-4 mt-4">
             <a
