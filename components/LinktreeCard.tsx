@@ -15,6 +15,8 @@ import {
 
 const WHATSAPP_URL =
   "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2";
+const INDIA_WHATSAPP_URL =
+  "https://chat.whatsapp.com/LEIdlCL5VUx75a3KISvI5t?s=sw&p=a&iam=2";
 const MTC_EMAIL = "mumbaitechcommunityy@gmail.com";
 
 function XIcon({ size = 18 }: { size?: number }) {
@@ -54,6 +56,13 @@ const LINK_ITEMS: LinkItem[] = [
     title: "Mumbai Tech Community — WhatsApp Group",
     subtitle: "WhatsApp Community • Free to join",
     href: WHATSAPP_URL,
+    external: true,
+    icon: <MessageCircle size={20} />,
+  },
+  {
+    title: "India Tech Community — WhatsApp Group",
+    subtitle: "WhatsApp Community • Free to join",
+    href: INDIA_WHATSAPP_URL,
     external: true,
     icon: <MessageCircle size={20} />,
   },
