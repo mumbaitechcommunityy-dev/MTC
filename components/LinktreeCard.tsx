@@ -18,10 +18,20 @@ import {
 } from "lucide-react";
 
 const MTC_EMAIL = "mumbaitechcommunityy@gmail.com";
-const MTC_OPEN_INVITE =
-  "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2";
-const ITC_OPEN_INVITE =
-  "https://chat.whatsapp.com/LEIdlCL5VUx75a3KISvI5t?s=sw&p=a&iam=2";
+
+const MTC_OPEN_INVITES = [
+  "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2", // 6th
+  "https://chat.whatsapp.com/F2HaBdfZX5S9plu8PZm2TV?s=sw&p=a&iam=2", // 7th
+  "https://chat.whatsapp.com/E1o26P2te9S0lqRia82FiG?s=sw&p=a&iam=2", // 8th
+  "https://chat.whatsapp.com/Gsy7frQLy5h0E4ssJN2XRB?s=sw&p=a&iam=2", // 9th
+  "https://chat.whatsapp.com/Lu6r4QrxQpWL7gSWNe2ZFI?s=sw&p=a&iam=2", // 10th
+];
+
+const ITC_OPEN_INVITES = [
+  "https://chat.whatsapp.com/Lu6r4QrxQpWL7gSWNe2ZFI?s=sw&p=a&iam=2", // 6th
+  "https://chat.whatsapp.com/DN2CCo27lGb8VcnwlK3GGM?s=sw&p=a&iam=2", // 7th
+  "https://chat.whatsapp.com/LEIdlCL5VUx75a3KISvI5t?s=sw&p=a&iam=2", // 8th
+];
 
 export interface CommunityGroupItem {
   id: string;
@@ -50,12 +60,12 @@ const COMMUNITIES: CommunityDrawerData[] = [
         status: "full" as const,
         badgeLabel: "Full",
       })),
-      ...Array.from({ length: 5 }, (_, i) => ({
+      ...MTC_OPEN_INVITES.map((inviteUrl, i) => ({
         id: `mtc-${i + 6}`,
         name: `Mumbai Tech Community — ${i + 6}`,
         status: "open" as const,
         badgeLabel: "Open",
-        inviteUrl: MTC_OPEN_INVITE,
+        inviteUrl,
       })),
     ],
   },
@@ -70,12 +80,12 @@ const COMMUNITIES: CommunityDrawerData[] = [
         status: "full" as const,
         badgeLabel: "Closed",
       })),
-      ...Array.from({ length: 3 }, (_, i) => ({
+      ...ITC_OPEN_INVITES.map((inviteUrl, i) => ({
         id: `itc-${i + 6}`,
         name: `India Tech Community — ${i + 6}`,
         status: "open" as const,
         badgeLabel: "Open",
-        inviteUrl: ITC_OPEN_INVITE,
+        inviteUrl,
       })),
     ],
   },
