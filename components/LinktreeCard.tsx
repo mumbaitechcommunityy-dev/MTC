@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Share2,
   Check,
@@ -11,69 +12,74 @@ import {
   Mail,
   MoreVertical,
   ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  Users,
+  ChevronDown,
   Lock,
   ExternalLink,
 } from "lucide-react";
 
 const MTC_EMAIL = "mumbaitechcommunityy@gmail.com";
+const MTC_OPEN_INVITE =
+  "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2";
+const ITC_OPEN_INVITE =
+  "https://chat.whatsapp.com/LEIdlCL5VUx75a3KISvI5t?s=sw&p=a&iam=2";
 
-export interface CommunityGroupSlide {
+export interface CommunityGroupItem {
   id: string;
   name: string;
-  description: string;
   status: "open" | "full";
-  statusLabel: string;
-  fillPercent: number;
+  badgeLabel: string;
   inviteUrl?: string;
 }
 
-export interface CommunitySlideshowData {
+export interface CommunityDrawerData {
   id: "mtc" | "itc";
   title: string;
-  cardTitle: string;
-  groups: CommunityGroupSlide[];
+  closedTerm: "Full" | "Closed";
+  groups: CommunityGroupItem[];
 }
 
-// Configure all MTC & ITC WhatsApp groups here.
-// Add new slides to `groups` as groups fill up (mark full ones as status: "full", fillPercent: 100).
-const COMMUNITIES: Record<"mtc" | "itc", CommunitySlideshowData> = {
-  mtc: {
+const COMMUNITIES: CommunityDrawerData[] = [
+  {
     id: "mtc",
-    title: "Mumbai Tech Community",
-    cardTitle: "Mumbai Tech Community — WhatsApp Groups",
+    title: "Mumbai Tech Community — WhatsApp Groups",
+    closedTerm: "Full",
     groups: [
-      {
-        id: "mtc-active",
-        name: "Mumbai Tech Community",
-        description: "Official Mumbai builders, engineers, founders & student community.",
-        status: "open",
-        statusLabel: "Currently Open • Free to Join",
-        fillPercent: 78,
-        inviteUrl: "https://chat.whatsapp.com/KymOgjfhxhf4JKXWMpv5QV?s=cl&p=a&iam=2",
-      },
+      ...Array.from({ length: 5 }, (_, i) => ({
+        id: `mtc-${i + 1}`,
+        name: `Mumbai Tech Community — ${i + 1}`,
+        status: "full" as const,
+        badgeLabel: "Full",
+      })),
+      ...Array.from({ length: 5 }, (_, i) => ({
+        id: `mtc-${i + 6}`,
+        name: `Mumbai Tech Community — ${i + 6}`,
+        status: "open" as const,
+        badgeLabel: "Open",
+        inviteUrl: MTC_OPEN_INVITE,
+      })),
     ],
   },
-  itc: {
+  {
     id: "itc",
-    title: "India Tech Community",
-    cardTitle: "India Tech Community — WhatsApp Groups",
+    title: "India Tech Community — WhatsApp Groups",
+    closedTerm: "Closed",
     groups: [
-      {
-        id: "itc-active",
-        name: "India Tech Community",
-        description: "Pan-India developers, founders & tech enthusiasts network.",
-        status: "open",
-        statusLabel: "Currently Open • Free to Join",
-        fillPercent: 72,
-        inviteUrl: "https://chat.whatsapp.com/LEIdlCL5VUx75a3KISvI5t?s=sw&p=a&iam=2",
-      },
+      ...Array.from({ length: 5 }, (_, i) => ({
+        id: `itc-${i + 1}`,
+        name: `India Tech Community — ${i + 1}`,
+        status: "full" as const,
+        badgeLabel: "Closed",
+      })),
+      ...Array.from({ length: 3 }, (_, i) => ({
+        id: `itc-${i + 6}`,
+        name: `India Tech Community — ${i + 6}`,
+        status: "open" as const,
+        badgeLabel: "Open",
+        inviteUrl: ITC_OPEN_INVITE,
+      })),
     ],
   },
-};
+];
 
 function XIcon({ size = 18 }: { size?: number }) {
   return (
@@ -138,36 +144,11 @@ const OTHER_LINK_ITEMS: LinkItem[] = [
 
 export default function LinktreeCard() {
   const [copied, setCopied] = useState(false);
-  const [activeCommunity, setActiveCommunity] = useState<"mtc" | "itc" | null>(null);
-  const [slideIndex, setSlideIndex] = useState(0);
+  const [openDrawer, setOpenDrawer] = useState<"mtc" | "itc" | null>(null);
 
-  const openSlideshow = (communityId: "mtc" | "itc") => {
-    const groups = COMMUNITIES[communityId].groups;
-    const firstOpenIdx = groups.findIndex((g) => g.status === "open");
-    setSlideIndex(firstOpenIdx >= 0 ? firstOpenIdx : 0);
-    setActiveCommunity(communityId);
+  const toggleDrawer = (id: "mtc" | "itc") => {
+    setOpenDrawer((prev) => (prev === id ? null : id));
   };
-
-  const closeSlideshow = () => {
-    setActiveCommunity(null);
-    setSlideIndex(0);
-  };
-
-  useEffect(() => {
-    if (!activeCommunity) return;
-    const groups = COMMUNITIES[activeCommunity].groups;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeSlideshow();
-      if (e.key === "ArrowRight" && groups.length > 1) {
-        setSlideIndex((prev) => (prev + 1) % groups.length);
-      }
-      if (e.key === "ArrowLeft" && groups.length > 1) {
-        setSlideIndex((prev) => (prev - 1 + groups.length) % groups.length);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeCommunity]);
 
   const handleShare = async () => {
     const shareUrl = window.location.href;
@@ -191,21 +172,6 @@ export default function LinktreeCard() {
       // Clipboard blocked
     }
   };
-
-  const renderGroupSummary = (groups: CommunityGroupSlide[]) => {
-    const openCount = groups.filter((g) => g.status === "open").length;
-    const fullCount = groups.filter((g) => g.status === "full").length;
-    if (groups.length === 1) {
-      return `${groups[0].statusLabel} • Tap to view`;
-    }
-    return `${groups.length} Groups • ${openCount} Open${fullCount > 0 ? `, ${fullCount} Full` : ""}`;
-  };
-
-  const currentCommunity = activeCommunity ? COMMUNITIES[activeCommunity] : null;
-  const currentSlides = currentCommunity ? currentCommunity.groups : [];
-  const currentSlide = currentSlides[slideIndex];
-  const openCount = currentSlides.filter((g) => g.status === "open").length;
-  const fullCount = currentSlides.filter((g) => g.status === "full").length;
 
   return (
     <div className="min-h-screen bg-[#b6aea2] pt-24 sm:pt-28 pb-14 px-3 sm:px-6 flex flex-col items-center justify-center">
@@ -294,39 +260,133 @@ export default function LinktreeCard() {
           </div>
         </div>
 
-        {/* Stacked Pill Links */}
+        {/* Stacked Pill Links + Accordion Drawers */}
         <div className="space-y-3.5">
-          {/* Interactive Community Slideshow Trigger Buttons (MTC & ITC) */}
-          {(["mtc", "itc"] as const).map((key) => {
-            const comm = COMMUNITIES[key];
+          {COMMUNITIES.map((comm) => {
+            const isExpanded = openDrawer === comm.id;
+            const totalCount = comm.groups.length;
+            const openCount = comm.groups.filter((g) => g.status === "open").length;
+            const closedCount = totalCount - openCount;
+
             return (
-              <button
+              <div
                 key={comm.id}
-                type="button"
-                onClick={() => openSlideshow(key)}
-                className="group flex items-center justify-between gap-3 w-full min-h-[60px] px-4 py-3 rounded-full bg-white/85 hover:bg-white border border-black/10 hover:border-black/25 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer text-left"
+                className={`rounded-[28px] bg-white/85 border transition-all duration-200 overflow-hidden ${
+                  isExpanded
+                    ? "bg-white border-black/25 shadow-md"
+                    : "border-black/10 hover:border-black/25 hover:bg-white shadow-2xs hover:shadow-md"
+                }`}
               >
-                <span className="w-9 h-9 rounded-full bg-[#f5f2eb] flex items-center justify-center text-black shrink-0">
-                  <MessageCircle size={20} />
-                </span>
-
-                <span className="flex-1 text-center min-w-0 px-1">
-                  <span className="block text-sm font-semibold text-black leading-snug truncate">
-                    {comm.cardTitle}
+                {/* Drawer Trigger Button */}
+                <button
+                  type="button"
+                  onClick={() => toggleDrawer(comm.id)}
+                  aria-expanded={isExpanded}
+                  className="group flex items-center justify-between gap-3 w-full min-h-[60px] px-4 py-3 cursor-pointer text-left"
+                >
+                  <span className="w-9 h-9 rounded-full bg-[#f5f2eb] flex items-center justify-center text-black shrink-0">
+                    <MessageCircle size={20} />
                   </span>
-                  <span className="block text-[11px] text-[#5c5952] mt-0.5 truncate">
-                    {renderGroupSummary(comm.groups)}
-                  </span>
-                </span>
 
-                <span className="w-9 h-9 flex items-center justify-center text-gray-400 group-hover:text-black shrink-0 transition-colors">
-                  <ChevronRight size={18} />
-                </span>
-              </button>
+                  <span className="flex-1 text-center min-w-0 px-1">
+                    <span className="block text-sm font-semibold text-black leading-snug truncate">
+                      {comm.title}
+                    </span>
+                    <span className="block text-[11px] text-[#5c5952] mt-0.5 truncate">
+                      {totalCount} Groups • {closedCount} {comm.closedTerm} • {openCount} Open
+                    </span>
+                  </span>
+
+                  <span
+                    className={`w-9 h-9 flex items-center justify-center text-gray-500 group-hover:text-black shrink-0 transition-transform duration-300 ${
+                      isExpanded ? "rotate-180 text-black" : ""
+                    }`}
+                  >
+                    <ChevronDown size={18} />
+                  </span>
+                </button>
+
+                {/* Expanding Inline Drawer List */}
+                <AnimatePresence initial={false}>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-3 sm:px-4 pb-4 pt-2 border-t border-black/10 space-y-2 bg-[#faf8f4]">
+                        {/* Summary Badges Strip */}
+                        <div className="flex items-center justify-between text-[11px] font-semibold px-1 py-1 text-[#5c5952]">
+                          <span>Total: {totalCount} Groups</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-gray-600">
+                              {closedCount} {comm.closedTerm}
+                            </span>
+                            <span>•</span>
+                            <span className="text-emerald-700 font-bold">
+                              {openCount} Open to Join
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Group Rows */}
+                        <div className="space-y-2 max-h-[340px] overflow-y-auto pr-0.5">
+                          {comm.groups.map((group) => {
+                            const isOpen = group.status === "open";
+                            if (isOpen && group.inviteUrl) {
+                              return (
+                                <a
+                                  key={group.id}
+                                  href={group.inviteUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-white border border-emerald-500/30 hover:border-emerald-600 hover:shadow-xs transition-all group/item"
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 animate-pulse" />
+                                    <span className="text-xs sm:text-sm font-semibold text-black truncate">
+                                      {group.name}
+                                    </span>
+                                  </div>
+
+                                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold bg-black text-white group-hover/item:bg-emerald-600 transition-colors shrink-0">
+                                    <span>Join</span>
+                                    <ExternalLink size={11} />
+                                  </span>
+                                </a>
+                              );
+                            }
+
+                            return (
+                              <div
+                                key={group.id}
+                                className="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-gray-100/80 border border-black/5 text-gray-500 select-none"
+                              >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <Lock size={13} className="shrink-0 text-gray-400" />
+                                  <span className="text-xs sm:text-sm font-medium text-gray-500 truncate">
+                                    {group.name}
+                                  </span>
+                                </div>
+
+                                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-200 text-gray-600 shrink-0">
+                                  {group.badgeLabel}
+                                </span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             );
           })}
 
-          {/* Remaining Standard Links */}
+          {/* Remaining Standard Linktree Pills */}
           {OTHER_LINK_ITEMS.map((item) => (
             <a
               key={item.title}
@@ -372,188 +432,6 @@ export default function LinktreeCard() {
           </Link>
         </div>
       </div>
-
-      {/* ================================================================= */}
-      {/* INTERACTIVE COMMUNITY GROUPS SLIDESHOW MODAL                      */}
-      {/* ================================================================= */}
-      {currentCommunity && currentSlide && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-          onClick={closeSlideshow}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="slideshow-title"
-        >
-          <div
-            className="relative w-full max-w-md rounded-3xl bg-[#f5f2eb] text-[#1c1b18] border border-black/10 shadow-2xl p-5 sm:p-7 animate-fade-up"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex items-start justify-between gap-3 mb-5">
-              <div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5c5952] mb-1">
-                  <Users size={13} />
-                  <span>{currentCommunity.title}</span>
-                </div>
-                <h2 id="slideshow-title" className="font-sans text-lg sm:text-xl font-bold text-black tracking-tight">
-                  WhatsApp Community Groups
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                onClick={closeSlideshow}
-                aria-label="Close groups slideshow"
-                className="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-black/10 flex items-center justify-center text-gray-700 hover:text-black transition-colors shrink-0 cursor-pointer"
-              >
-                <X size={17} />
-              </button>
-            </div>
-
-            {/* Community Summary Counters (Total Groups, Open, Full) */}
-            <div className="grid grid-cols-3 gap-2 mb-5">
-              <div className="rounded-2xl bg-white/80 border border-black/5 py-2.5 px-3 text-center">
-                <div className="text-base sm:text-lg font-bold text-black leading-none">
-                  {currentSlides.length}
-                </div>
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#5c5952] mt-1">
-                  Total {currentSlides.length === 1 ? "Group" : "Groups"}
-                </div>
-              </div>
-              <div className="rounded-2xl bg-emerald-500/10 border border-emerald-600/20 py-2.5 px-3 text-center">
-                <div className="text-base sm:text-lg font-bold text-emerald-700 leading-none">
-                  {openCount}
-                </div>
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 mt-1">
-                  Open
-                </div>
-              </div>
-              <div className="rounded-2xl bg-black/[0.04] border border-black/10 py-2.5 px-3 text-center">
-                <div className="text-base sm:text-lg font-bold text-gray-700 leading-none">
-                  {fullCount}
-                </div>
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-gray-600 mt-1">
-                  Full
-                </div>
-              </div>
-            </div>
-
-            {/* Active Group Slide */}
-            <div className="relative rounded-2xl bg-white border border-black/10 p-5 shadow-xs mb-4">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-mono font-semibold text-gray-400">
-                  Group {slideIndex + 1} of {currentSlides.length}
-                </span>
-
-                {currentSlide.status === "open" ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Open
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-gray-200 text-gray-700">
-                    <Lock size={11} />
-                    Full
-                  </span>
-                )}
-              </div>
-
-              <h3 className="font-sans text-lg font-bold text-black tracking-normal mb-1">
-                {currentSlide.name}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#5c5952] leading-relaxed mb-4">
-                {currentSlide.description}
-              </p>
-
-              {/* Group Capacity Fill Bar */}
-              <div className="mb-5">
-                <div className="flex items-center justify-between text-[11px] font-semibold mb-1.5">
-                  <span className="text-[#5c5952]">{currentSlide.statusLabel}</span>
-                  <span className="text-black">{currentSlide.fillPercent}% Full</span>
-                </div>
-                <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      currentSlide.status === "open" ? "bg-emerald-500" : "bg-gray-400"
-                    }`}
-                    style={{ width: `${Math.min(100, Math.max(0, currentSlide.fillPercent))}%` }}
-                  />
-                </div>
-              </div>
-
-              {/* Action CTA on Slide */}
-              {currentSlide.status === "open" && currentSlide.inviteUrl ? (
-                <a
-                  href={currentSlide.inviteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full h-11 rounded-full bg-black text-white hover:bg-gray-800 text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-sm"
-                >
-                  <MessageCircle size={16} />
-                  <span>Join Group on WhatsApp</span>
-                  <ExternalLink size={14} />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="w-full h-11 rounded-full bg-gray-200 text-gray-500 text-sm font-bold flex items-center justify-center gap-2 cursor-not-allowed"
-                >
-                  <Lock size={15} />
-                  <span>This Group is Full</span>
-                </button>
-              )}
-            </div>
-
-            {/* Slideshow Controls (Prev / Dots / Next) */}
-            <div className="flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() =>
-                  setSlideIndex(
-                    (prev) => (prev - 1 + currentSlides.length) % currentSlides.length
-                  )
-                }
-                disabled={currentSlides.length <= 1}
-                aria-label="Previous group"
-                className="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-black hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-              >
-                <ChevronLeft size={16} />
-              </button>
-
-              <div className="flex items-center gap-1.5 flex-wrap justify-center">
-                {currentSlides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setSlideIndex(idx)}
-                    aria-label={`View ${slide.name}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === slideIndex
-                        ? "w-6 bg-black"
-                        : slide.status === "open"
-                        ? "w-2 bg-emerald-500/60 hover:bg-emerald-600"
-                        : "w-2 bg-gray-400 hover:bg-gray-600"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setSlideIndex((prev) => (prev + 1) % currentSlides.length)
-                }
-                disabled={currentSlides.length <= 1}
-                aria-label="Next group"
-                className="w-9 h-9 rounded-full bg-white border border-black/10 flex items-center justify-center text-black hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
-              >
-                <ChevronRight size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
